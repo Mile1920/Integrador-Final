@@ -1,0 +1,1153 @@
+/* =========================================================
+   Mina Porco - Capa final del rediseño vino + azul
+   Se carga DESPUÉS de porco-theme.css y mina-porco-theme.css.
+   Solo variables de design-tokens.css (sin hex sueltos).
+   Regla: color fuerte en estructura; contenido sobre superficies sobrias.
+   ========================================================= */
+
+/* 1) Reasigna la paleta marfil/coral heredada a la paleta vino + azul.
+      Así todas las vistas que usan var(--porco-*) cambian sin tocar su Blade. */
+:root {
+  --porco-wine: var(--vino);
+  --porco-raspberry: var(--carmesi);
+  --porco-coral: var(--azul-bright);
+  --porco-gold: var(--dorado);
+  --porco-ivory: var(--bg);
+  --porco-white: var(--blanco);
+  --porco-ink: var(--text);
+  --porco-muted: var(--text-secondary);
+  --porco-border: var(--border);
+  --porco-normal: var(--estado-ok);
+  --porco-normal-bg: color-mix(in srgb, var(--verde) 14%, transparent);
+  --porco-warning: var(--estado-aviso);
+  --porco-warning-bg: color-mix(in srgb, var(--amarillo) 14%, transparent);
+  --porco-critical: var(--estado-error);
+  --porco-critical-bg: color-mix(in srgb, var(--rojo) 14%, transparent);
+  --porco-info: var(--estado-info);
+  --porco-info-bg: color-mix(in srgb, var(--cian) 14%, transparent);
+  --porco-anomaly: var(--azul-bright);
+  --porco-anomaly-bg: color-mix(in srgb, var(--azul-bright) 14%, transparent);
+  --primary-green: var(--carmesi);
+  --dark-green: var(--vino);
+  --primary-blue: var(--azul);
+  --light-blue: var(--azul-bright);
+  --accent-orange: var(--dorado);
+  --accent-coral: var(--carmesi);
+}
+
+/* 2) Fondo global con halos fijos (vino arriba izquierda, azul abajo derecha) */
+body#appBody, body.main-app {
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(ellipse 900px 520px at 0% 0%, color-mix(in srgb, var(--vino-2) 20%, transparent), transparent 60%),
+    radial-gradient(ellipse 1000px 560px at 100% 100%, color-mix(in srgb, var(--azul-bright) 18%, transparent), transparent 60%) !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  color: var(--text) !important;
+  font-family: var(--font-body) !important;
+}
+body#appBody .main-panel,
+body#appBody .content,
+body#appBody .container-fluid,
+body#appBody .wrapper {
+  background: transparent !important;
+  color: var(--text);
+}
+
+/* 3) Barra superior: estructura con degradado vino -> azul */
+body#appBody .navbar.navbar-transparent,
+body#appBody .navbar {
+  background: var(--grad-vino-azul-horizontal) !important;
+  border-bottom: 1px solid transparent !important;
+  border-image: var(--grad-marca) 1;
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--vino) 35%, transparent) !important;
+}
+body#appBody .navbar .navbar-brand,
+body#appBody .navbar .nav-link,
+body#appBody .navbar .material-icons,
+body#appBody .navbar .nav-link span,
+body#appBody .navbar svg {
+  color: var(--blanco) !important;
+}
+body#appBody .navbar .navbar-brand {
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--font-heading) !important;
+}
+
+/* 4) Sidebar: degradado vino profundo -> azul noche; activo carmesí */
+body#appBody .sidebar,
+body#appBody .sidebar[data-background-color="black"],
+body#appBody .sidebar .logo,
+body#appBody .sidebar .sidebar-wrapper {
+  background: var(--grad-vino-azul) !important;
+}
+body#appBody .sidebar .logo,
+body#appBody .sidebar .sidebar-wrapper { background: transparent !important; }
+body#appBody .sidebar {
+  box-shadow: 4px 0 28px color-mix(in srgb, var(--vino) 30%, transparent) !important;
+  border-right: 1px solid color-mix(in srgb, var(--azul-bright) 25%, transparent);
+}
+body#appBody .sidebar .nav .nav-link {
+  min-height: 44px;
+  border-radius: var(--radius) !important;
+  color: var(--on-marca-secundario) !important;
+  transition: background 200ms ease, color 200ms ease;
+}
+body#appBody .sidebar .nav li.active > .nav-link,
+body#appBody .sidebar .nav .nav-link:hover {
+  background: var(--carmesi) !important;
+  color: var(--blanco) !important;
+  box-shadow: var(--shadow-glow-carmesi) !important;
+}
+
+/* 5) Tarjetas: superficie sobria, tinte vino leve y línea superior vino-azul */
+body#appBody .card,
+body#appBody .modal-content,
+body#appBody .dropdown-menu,
+body#appBody .list-group-item {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vino) 6%, var(--card)) 0%, var(--card) 100%) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+body#appBody .card { border-radius: var(--radius-lg) !important; }
+body#appBody .card-header:not(.card-header-primary) {
+  background: color-mix(in srgb, var(--vino) 10%, var(--card)) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+/* Cabeceras de tarjeta marcadas y bloques con degradado inline: marca */
+body#appBody .card-header-primary,
+body#appBody .card-header[style*="linear-gradient" i],
+body#appBody .card[style*="linear-gradient" i],
+body#appBody .mini-card[style*="linear-gradient" i] {
+  background: var(--grad-marca) !important;
+  color: var(--blanco) !important;
+  border-color: transparent !important;
+}
+body#appBody .card-header-primary *,
+body#appBody .card-header[style*="linear-gradient" i] * { color: var(--blanco) !important; }
+
+/* 6) Botones: principal carmesí; success/info dejan de ser verdes */
+body#appBody .btn { min-height: 44px; border-radius: var(--radius) !important; font-weight: 600; }
+body#appBody .btn-sm { min-height: 36px; }
+body#appBody .btn-primary,
+body#appBody .btn-success,
+body#appBody .btn-info,
+body#appBody .bg-primary,
+body#appBody .page-item.active .page-link {
+  background: var(--carmesi) !important;
+  border-color: var(--carmesi) !important;
+  color: var(--blanco) !important;
+  box-shadow: var(--shadow-glow-carmesi) !important;
+}
+body#appBody .btn-primary:hover:not(:disabled),
+body#appBody .btn-success:hover:not(:disabled),
+body#appBody .btn-info:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--carmesi) 86%, var(--blanco)) !important;
+}
+body#appBody .btn-warning {
+  background: var(--dorado) !important;
+  border-color: var(--dorado) !important;
+  color: var(--vino-deep) !important;
+}
+body#appBody .btn-secondary,
+body#appBody .btn-default,
+body#appBody .btn-outline-secondary {
+  background: transparent !important;
+  color: var(--text) !important;
+  border: 1px solid var(--azul-bright) !important;
+}
+body#appBody .btn:focus-visible { outline: 2px solid var(--cian) !important; outline-offset: 2px; }
+
+/* 7) Tablas: encabezado degradado vino profundo -> azul noche */
+body#appBody .table,
+body#appBody .table td,
+body#appBody .table th { color: var(--text) !important; }
+body#appBody .table thead th {
+  background: var(--grad-vino-azul-horizontal) !important;
+  color: var(--blanco) !important;
+  border: 0 !important;
+}
+body#appBody .table tbody tr { border-bottom: 1px solid var(--border) !important; }
+body#appBody .table-hover tbody tr:hover,
+body#appBody .table tbody tr:hover { background: color-mix(in srgb, var(--vino) 14%, transparent) !important; }
+body#appBody .table-responsive {
+  background: var(--card);
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* 8) Formularios: foco cian */
+body#appBody .form-control,
+body#appBody .custom-select,
+body#appBody select,
+body#appBody textarea,
+body#appBody input[type="text"],
+body#appBody input[type="email"],
+body#appBody input[type="password"],
+body#appBody input[type="number"],
+body#appBody input[type="date"],
+body#appBody input[type="time"],
+body#appBody input[type="search"] {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+body#appBody .form-control:focus,
+body#appBody select:focus,
+body#appBody textarea:focus,
+body#appBody input:focus {
+  border-color: var(--cian) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cian) 22%, transparent) !important;
+  outline: none !important;
+}
+body#appBody label, body#appBody .input-label, body#appBody .form-text { color: var(--text-secondary) !important; }
+body#appBody ::placeholder { color: var(--text-secondary) !important; opacity: 1; }
+
+/* 9) Enlaces, pestañas, paginación, dropdowns */
+body#appBody a:not(.btn):not(.nav-link):not(.page-link):not(.dropdown-item) { color: var(--azul-bright); }
+body#appBody a:not(.btn):not(.nav-link):not(.page-link):not(.dropdown-item):hover { color: var(--cian); }
+body#appBody .nav-tabs .nav-link.active,
+body#appBody .nav-pills .nav-link.active {
+  background: var(--carmesi) !important;
+  color: var(--blanco) !important;
+  border-color: var(--carmesi) !important;
+}
+body#appBody .page-link { background: var(--card); color: var(--text); border-color: var(--border); }
+body#appBody .dropdown-item { color: var(--text); }
+body#appBody .dropdown-item:hover,
+body#appBody .dropdown-item:focus { background: color-mix(in srgb, var(--vino) 18%, transparent); color: var(--text); }
+
+/* 10) Modales y notificaciones */
+body#appBody .modal-header { border-bottom: 1px solid var(--border) !important; background: color-mix(in srgb, var(--vino) 14%, var(--card)) !important; }
+body#appBody .modal-footer { border-top: 1px solid var(--border) !important; }
+body#appBody .modal-title, body#appBody .close { color: var(--text) !important; }
+body#appBody .alert { border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); color: var(--text); }
+body#appBody .alert-success { border-color: color-mix(in srgb, var(--verde) 50%, transparent); background: color-mix(in srgb, var(--verde) 12%, var(--card)); }
+body#appBody .alert-danger  { border-color: color-mix(in srgb, var(--rojo) 50%, transparent);  background: color-mix(in srgb, var(--rojo) 12%, var(--card)); }
+body#appBody .alert-warning { border-color: color-mix(in srgb, var(--amarillo) 50%, transparent); background: color-mix(in srgb, var(--amarillo) 12%, var(--card)); }
+body#appBody .alert-info    { border-color: color-mix(in srgb, var(--cian) 50%, transparent);   background: color-mix(in srgb, var(--cian) 12%, var(--card)); }
+
+/* 11) Estados: SOLO sensores, alertas, incidentes y validaciones usan verde/amarillo/rojo */
+body#appBody .text-success { color: var(--estado-ok) !important; }
+body#appBody .text-warning { color: var(--estado-aviso) !important; }
+body#appBody .text-danger  { color: var(--estado-error) !important; }
+body#appBody .text-info    { color: var(--estado-info) !important; }
+body#appBody .text-muted   { color: var(--text-secondary) !important; }
+body#appBody .bg-info, body#appBody .badge-info, body#appBody .badge-primary {
+  background: color-mix(in srgb, var(--cian) 16%, transparent) !important;
+  color: var(--estado-info) !important;
+  border: 1px solid color-mix(in srgb, var(--cian) 45%, transparent) !important;
+}
+body#appBody .bg-warning { background: var(--dorado) !important; color: var(--vino-deep) !important; }
+body#appBody .badge-success { color: var(--estado-ok) !important; }
+body#appBody .badge-warning { color: var(--estado-aviso) !important; }
+body#appBody .badge-danger  { color: var(--estado-error) !important; }
+
+/* 12) KPI: icono 56x56 con degradado vino -> carmesí */
+body#appBody .ui-kpi {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vino) 8%, var(--card)) 0%, var(--card) 100%);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft); padding: 20px;
+}
+body#appBody .ui-kpi::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--grad-vino-azul-horizontal);
+}
+body#appBody .ui-kpi__icon {
+  width: 56px; height: 56px; border-radius: var(--radius);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--blanco);
+  background: linear-gradient(135deg, var(--vino) 0%, var(--carmesi) 100%);
+}
+body#appBody .ui-kpi__title { color: var(--text-secondary); }
+body#appBody .ui-kpi__value { color: var(--text); font-family: var(--font-heading); }
+
+/* 13) Pie de menú: contenido legible en tema claro (cabeceras/sidebar ya llevan color propio) */
+[data-theme="light"] body#appBody .table-hover tbody tr:hover { background: color-mix(in srgb, var(--vino) 8%, transparent) !important; }
+[data-theme="light"] body#appBody .card { box-shadow: var(--shadow-soft) !important; }
+
+/* 14) Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  body#appBody *, body#appBody *::before, body#appBody *::after { transition: none !important; animation: none !important; }
+}
+
+/* 15) Pantallas de autenticación restantes (registro, recuperación, etc.) */
+.porco-auth-shell {
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(ellipse 800px 480px at 0% 0%, color-mix(in srgb, var(--vino-2) 22%, transparent), transparent 60%),
+    radial-gradient(ellipse 900px 520px at 100% 100%, color-mix(in srgb, var(--azul-bright) 20%, transparent), transparent 60%) !important;
+  color: var(--text);
+}
+.porco-auth-card {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+  border-top: 3px solid transparent;
+  border-image: var(--grad-vino-azul-horizontal) 1;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+.porco-auth-card label, .porco-auth-card .text-sm { color: var(--text-secondary) !important; }
+.porco-auth-card input {
+  background: var(--bg) !important; color: var(--text) !important;
+  border: 1px solid var(--border) !important; border-radius: var(--radius) !important;
+}
+.porco-auth-card input:focus { border-color: var(--cian) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cian) 22%, transparent) !important; outline: none; }
+.porco-auth-card button { background: var(--carmesi) !important; color: var(--blanco) !important; border-radius: var(--radius) !important; min-height: 44px; }
+.porco-auth-card a { color: var(--azul-bright) !important; }
+
+/* =========================================================
+   Fase 2: barra superior, cabeceras, tablas, formularios y
+   legibilidad en tema claro. Todo adaptable a pantallas pequeñas.
+   ========================================================= */
+
+/* Color nativo de controles (calendario, selects) segun tema */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+
+/* A) Barra superior compacta, pegada al panel y sin hueco extra */
+body#appBody nav.navbar,
+body#appBody .main-panel > .navbar,
+body#appBody .navbar.navbar-absolute,
+body#appBody .navbar.fixed-top {
+  right: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  min-height: 64px;
+  padding: 6px 0 !important;
+  background: color-mix(in srgb, var(--vino-deep) 78%, var(--bg)) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 0 !important;
+  box-shadow: var(--shadow-soft) !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 991px) {
+  body#appBody nav.navbar,
+  body#appBody .main-panel > .navbar,
+  body#appBody .navbar.navbar-absolute,
+  body#appBody .navbar.fixed-top {
+    left: 0 !important;
+    width: 100% !important;
+  }
+}
+body#appBody .navbar > .container-fluid,
+body#appBody .navbar > .container {
+  width: 100% !important;
+  max-width: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+body#appBody .navbar.fixed-top::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--grad-marca);
+}
+body#appBody .navbar .navbar-brand {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  padding: 0 0 0 14px !important;
+  line-height: 1.2;
+  white-space: normal;
+  border-left: 4px solid var(--carmesi);
+  border-radius: 0 !important;
+  margin-left: 4px;
+}
+body#appBody .navbar .navbar-nav { align-items: center; gap: 6px; flex-direction: row; flex-wrap: wrap; }
+body#appBody .navbar .nav-item { margin: 0 !important; }
+body#appBody .navbar .nav-link {
+  display: inline-flex !important; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 12px !important;
+  border-radius: var(--radius) !important;
+  text-transform: none !important; font-size: 0.9rem !important; font-weight: 600 !important;
+  transition: background 200ms ease;
+}
+body#appBody .navbar .nav-link:hover { background: color-mix(in srgb, var(--blanco) 14%, transparent) !important; }
+body#appBody .navbar .nav-item.dropdown > .nav-link { border: 1px solid color-mix(in srgb, var(--blanco) 28%, transparent); }
+body#appBody .navbar .material-icons { font-size: 22px !important; line-height: 1; }
+body#appBody .navbar .icon-img { width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--blanco) 92%, transparent); padding: 2px; object-fit: contain; }
+body#appBody .navbar .dropdown-menu { right: 0; left: auto; min-width: 230px; }
+body#appBody .content { padding-top: 88px !important; padding-left: 20px; padding-right: 20px; }
+body#appBody .navbar-toggler { border: 1px solid color-mix(in srgb, var(--blanco) 35%, transparent); border-radius: var(--radius); min-width: 44px; min-height: 44px; }
+body#appBody .navbar-toggler .navbar-toggler-icon { background-color: var(--blanco); }
+
+@media (max-width: 991px) {
+  body#appBody .navbar.navbar-absolute,
+  body#appBody .navbar.fixed-top { width: 100% !important; }
+  body#appBody .navbar .navbar-collapse {
+    background: color-mix(in srgb, var(--vino-deep) 94%, var(--bg));
+    padding: 10px 14px 14px; border-radius: 0 0 var(--radius) var(--radius);
+  }
+  body#appBody .navbar .navbar-nav { justify-content: flex-start; padding-top: 6px; }
+  body#appBody .content { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 575px) {
+  body#appBody .navbar .navbar-brand { font-size: 1rem !important; }
+  body#appBody .content { padding-top: 80px !important; }
+}
+
+/* B) Cabeceras de tarjeta: siempre degradado de marca con texto blanco (legible en claro y oscuro) */
+body#appBody .card-header,
+body#appBody .card-header:not(.card-header-primary) {
+  background: var(--grad-marca) !important;
+  border: 0 !important;
+  margin: 0 !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+  box-shadow: none !important;
+  padding: 16px 22px !important;
+  color: var(--blanco) !important;
+}
+body#appBody .card-header .card-title,
+body#appBody .card-header .card-category,
+body#appBody .card-header h1, body#appBody .card-header h2, body#appBody .card-header h3,
+body#appBody .card-header h4, body#appBody .card-header h5, body#appBody .card-header h6,
+body#appBody .card-header p, body#appBody .card-header small, body#appBody .card-header i,
+body#appBody .card-header svg, body#appBody .card-header .fas, body#appBody .card-header .material-icons,
+body#appBody .card-header > span:not(.badge) {
+  color: var(--blanco) !important;
+}
+body#appBody .card-header .card-category { color: var(--on-marca-secundario) !important; margin: 4px 0 0; }
+body#appBody .card-header .card-title { margin: 0 !important; font-family: var(--font-heading); }
+body#appBody .card-header img.icon-img-small { background: color-mix(in srgb, var(--blanco) 92%, transparent); border-radius: 6px; padding: 2px; }
+/* Fuera de cabeceras, titulos y categorias usan colores del tema */
+body#appBody .card-body .card-title, body#appBody .card-title { color: var(--text); }
+body#appBody .card-category { color: var(--text-secondary); }
+
+/* C) Tablas: un solo degradado continuo en el encabezado (antes se cortaba por columna) */
+body#appBody .table thead,
+body#appBody .table thead.table-dark { background: var(--grad-vino-azul-horizontal) !important; }
+body#appBody .table thead th,
+body#appBody .table thead.table-dark th,
+body#appBody .table-dark-tool-requests thead th {
+  background: transparent !important;
+  color: var(--blanco) !important;
+  white-space: nowrap;
+}
+body#appBody .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+body#appBody .table-striped tbody tr:nth-of-type(odd) { background: color-mix(in srgb, var(--azul) 7%, var(--card)) !important; }
+body#appBody .table-striped tbody tr:nth-of-type(even) { background: var(--card) !important; }
+body#appBody .table tbody td { border-top: 1px solid var(--border) !important; }
+
+/* C.1) Desplazamiento horizontal visible y encabezados alineados */
+body#appBody .table-responsive {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+body#appBody .table-responsive::-webkit-scrollbar { height: 10px; }
+body#appBody .table-responsive::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--azul-bright) 55%, var(--border));
+  border-radius: 8px;
+}
+body#appBody .table-responsive::-webkit-scrollbar-track { background: color-mix(in srgb, var(--border) 40%, transparent); }
+body#appBody .table thead th,
+body#appBody .table tbody td { text-align: left; vertical-align: middle; }
+body#appBody .table thead th.text-center,
+body#appBody .table tbody td.text-center { text-align: center; }
+
+/* C.2) Acciones siempre visibles: la ultima columna se fija a la derecha
+       mientras el resto de la tabla se desplaza. Se aplica con la clase
+       .table-actions-last en las tablas cuya ultima columna es "Acciones". */
+body#appBody .table-actions-last thead th:last-child,
+body#appBody .table-actions-last tbody td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background-color: var(--card);
+}
+body#appBody .table-actions-last thead th:last-child {
+  z-index: 3;
+  background: var(--azul) !important;
+  border-left: 1px solid color-mix(in srgb, var(--blanco) 22%, transparent) !important;
+}
+body#appBody .table-actions-last tbody td:last-child {
+  border-left: 1px solid var(--border) !important;
+  box-shadow: -12px 0 16px -14px rgba(0, 0, 0, 0.6);
+}
+body#appBody .table-actions-last.table-striped tbody tr:nth-of-type(odd) td:last-child {
+  background-color: color-mix(in srgb, var(--azul) 7%, var(--card));
+}
+body#appBody .table-actions-last tbody tr:hover td:last-child {
+  background-color: color-mix(in srgb, var(--vino) 14%, var(--card));
+}
+
+/* C.3) Truncado controlado de celdas largas (con atributo title para el texto completo) */
+body#appBody .cell-truncate {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body#appBody .cell-truncate-sm { max-width: 160px; }
+
+/* D) Botones: nunca se salen de su caja y se adaptan al texto */
+body#appBody .btn {
+  white-space: nowrap;
+  max-width: 100%;
+  padding: 0 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+body#appBody .btn.w-100 { width: 100% !important; }
+body#appBody .btn-secondary, body#appBody .btn-default, body#appBody .btn-outline-secondary,
+body#appBody .btn-outline-primary, body#appBody .btn-outline-info, body#appBody .btn-link {
+  background: transparent !important;
+  color: var(--text) !important;
+  border: 1px solid var(--azul-bright) !important;
+  box-shadow: none !important;
+}
+body#appBody .btn-secondary::before { display: none; }
+body#appBody .btn-secondary:hover, body#appBody .btn-outline-primary:hover, body#appBody .btn-outline-info:hover {
+  background: color-mix(in srgb, var(--azul-bright) 16%, transparent) !important;
+}
+body#appBody .btn-danger { background: var(--rojo) !important; color: var(--blanco) !important; }
+
+/* E) Grupos de entrada (buscador con boton) alineados */
+body#appBody .input-group { display: flex; flex-wrap: nowrap; align-items: stretch; width: 100%; }
+body#appBody .input-group .form-control { flex: 1 1 auto; min-width: 0; border-radius: var(--radius) 0 0 var(--radius) !important; }
+body#appBody .input-group .btn, body#appBody .input-group-append .btn {
+  flex: none; min-width: 48px; padding: 0 14px; border-radius: 0 var(--radius) var(--radius) 0 !important; margin: 0;
+}
+body#appBody form.row { align-items: flex-end; }
+body#appBody .form-control, body#appBody select.form-control { width: 100%; }
+
+/* F) Tema claro: contraste de texto sobre superficies claras */
+[data-theme="light"] body#appBody,
+[data-theme="light"] body#appBody .content,
+[data-theme="light"] body#appBody .card-body,
+[data-theme="light"] body#appBody .card-body p,
+[data-theme="light"] body#appBody .card-body li,
+[data-theme="light"] body#appBody .card-body td { color: var(--text); }
+[data-theme="light"] body#appBody .card-body h1, [data-theme="light"] body#appBody .card-body h2,
+[data-theme="light"] body#appBody .card-body h3, [data-theme="light"] body#appBody .card-body h4,
+[data-theme="light"] body#appBody .card-body h5, [data-theme="light"] body#appBody .card-body h6 { color: var(--text); }
+[data-theme="light"] body#appBody .card-body .text-secondary,
+[data-theme="light"] body#appBody .card-body small,
+[data-theme="light"] body#appBody .card-body .text-muted { color: var(--text-secondary) !important; }
+[data-theme="light"] body#appBody .table tbody td { color: var(--text) !important; }
+[data-theme="light"] body#appBody .badge-info,
+[data-theme="light"] body#appBody .badge-primary { color: var(--azul) !important; }
+
+/* G) Movimiento reducido y pantallas pequenas */
+@media (max-width: 767px) {
+  body#appBody .card-header, body#appBody .card-header:not(.card-header-primary) { padding: 14px 16px !important; }
+  body#appBody .card-body { padding: 16px !important; }
+  body#appBody .btn { min-height: 44px; }
+  body#appBody .row > [class*="col-"] { margin-bottom: 8px; }
+}
+
+/* =========================================================
+   Fase 3: movil (barra lateral deslizable, barra superior en una fila)
+   responsive-theme.css se dejo de enlazar: sus reglas en claro usaban
+   colores fijos (span/p oscuros) que ocultaban textos sobre degradados.
+   ========================================================= */
+@media (max-width: 991px) {
+  body#appBody .sidebar {
+    left: 0 !important; right: auto !important;
+    transform: translate3d(-280px, 0, 0);
+    transition: transform 250ms ease;
+    z-index: 1045;
+  }
+  html.nav-open body#appBody .sidebar { transform: none; }
+  body#appBody .main-panel { width: 100% !important; float: none; }
+
+  body#appBody .navbar .container-fluid {
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 8px;
+    padding-left: 12px; padding-right: 12px;
+  }
+  body#appBody .navbar .navbar-wrapper { flex: 1 1 auto; min-width: 0; order: 2; }
+  body#appBody .navbar .navbar-toggler { order: 1; margin: 0; flex: none; }
+  body#appBody .navbar .navbar-collapse {
+    order: 3; display: flex !important; flex: 0 0 auto; width: auto;
+    background: none !important; padding: 0 !important; border-radius: 0;
+  }
+  body#appBody .navbar .navbar-nav { flex-wrap: nowrap; padding: 0; }
+  body#appBody .navbar .navbar-brand {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    margin-left: 0; font-size: 1.05rem !important;
+  }
+}
+@media (max-width: 575px) {
+  body#appBody .navbar .nav-link { padding: 0 8px !important; }
+  body#appBody .navbar .navbar-nav { gap: 2px; }
+}
+
+/* Cierre sobre el degradado: textos de estructura siempre blancos en ambos temas */
+body#appBody .sidebar .nav .nav-link span,
+body#appBody .sidebar .nav .nav-link p,
+body#appBody .sidebar .nav .nav-link svg,
+body#appBody .sidebar .nav .nav-link i,
+body#appBody .sidebar .logo .simple-text,
+body#appBody .navbar .nav-link span,
+body#appBody .btn span,
+body#appBody .btn i,
+body#appBody .btn svg { color: inherit !important; }
+body#appBody .sidebar .logo .simple-text { color: var(--blanco) !important; }
+body#appBody .sidebar .nav .nav-link span,
+body#appBody .sidebar .nav .nav-link p { color: var(--blanco) !important; }
+body#appBody .navbar .nav-link span { color: var(--blanco) !important; }
+
+/* Fase 3b: correcciones tras revision visual */
+/* Buscador con boton: el boton mide 48 px y el campo ocupa el resto, tambien en movil */
+body#appBody .input-group > .form-control { flex: 1 1 0 !important; width: 1% !important; min-width: 0 !important; }
+body#appBody .input-group .btn,
+body#appBody .input-group-append,
+body#appBody .input-group-append .btn { flex: 0 0 48px !important; width: 48px !important; min-width: 48px !important; max-width: 48px !important; padding: 0 !important; }
+body#appBody .input-group-append { display: flex; }
+
+/* Iconos de la barra superior visibles en movil: Material Dashboard los saca de pantalla */
+@media (max-width: 991px) {
+  body#appBody .navbar .navbar-collapse {
+    position: static !important; transform: none !important;
+    height: auto !important; max-height: none !important;
+    right: auto !important; left: auto !important; top: auto !important;
+    overflow: visible !important; visibility: visible !important; opacity: 1 !important;
+    box-shadow: none !important;
+  }
+  body#appBody .navbar .navbar-translate { width: auto; }
+}
+
+/* Barra superior en tema claro: degradado de marca solido (el mezclado se veia apagado) */
+[data-theme="light"] body#appBody .navbar.fixed-top,
+body.light-edition#appBody .navbar.fixed-top {
+  background: var(--grad-vino-azul-horizontal) !important;
+}
+
+/* Fase 3c: Material Dashboard pinta un panel blanco (::after) sobre el menu movil de la barra; se anula */
+body#appBody .navbar .navbar-collapse::after,
+body#appBody .navbar .navbar-collapse::before,
+body#appBody .navbar .navbar-collapse .navbar-nav .nav-item::after { display: none !important; content: none !important; }
+body#appBody .navbar .navbar-collapse .navbar-nav .nav-item .nav-link { margin: 0 !important; color: var(--blanco) !important; }
+body#appBody .navbar .navbar-toggler .icon-bar,
+body#appBody .navbar .navbar-toggler-icon { background-color: var(--blanco) !important; }
+
+/* Fase 3d: sin hueco doble bajo la barra superior (Material Dashboard sumaba 70 px + 30 px) */
+body#appBody .main-panel > .content { margin-top: 0 !important; padding-top: 84px !important; }
+body#appBody .content .card { margin-top: 0 !important; margin-bottom: 24px; }
+@media (max-width: 575px) { body#appBody .main-panel > .content { padding-top: 76px !important; } }
+
+/* Fase 4: Validaciones visibles, alertas de alto contraste y botones de tabla */
+body#appBody .form-control.is-invalid,
+body#appBody .form-select.is-invalid,
+body#appBody select.is-invalid,
+body#appBody input.is-invalid,
+body#appBody textarea.is-invalid {
+  border-color: var(--rojo) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rojo) 24%, transparent) !important;
+}
+
+body#appBody .alert:not(.notification-alert) {
+  border-radius: var(--radius) !important;
+  border-width: 1px !important;
+  border-left-width: 5px !important;
+  padding: 14px 18px !important;
+  color: var(--text) !important;
+  font-weight: 500;
+}
+body#appBody .alert-danger:not(.notification-alert) {
+  border-color: var(--rojo) !important;
+  background: color-mix(in srgb, var(--rojo) 16%, var(--card)) !important;
+  color: var(--text) !important;
+}
+body#appBody .alert-success:not(.notification-alert) {
+  border-color: var(--verde) !important;
+  background: color-mix(in srgb, var(--verde) 16%, var(--card)) !important;
+  color: var(--text) !important;
+}
+body#appBody .alert-warning:not(.notification-alert) {
+  border-color: var(--amarillo) !important;
+  background: color-mix(in srgb, var(--amarillo) 16%, var(--card)) !important;
+  color: var(--text) !important;
+}
+body#appBody .alert-info:not(.notification-alert) {
+  border-color: var(--cian) !important;
+  background: color-mix(in srgb, var(--cian) 16%, var(--card)) !important;
+  color: var(--text) !important;
+}
+
+body#appBody .table td .btn-sm {
+  min-height: 36px !important;
+  min-width: 36px;
+  padding: 6px 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Fase 5: Anular etiquetas flotantes de Material Dashboard (.bmd-label-floating / .bmd-form-group)
+   para que ninguna etiqueta se sobreponga al placeholder o contenido de los inputs/textareas */
+body#appBody .form-group,
+body#appBody .bmd-form-group {
+  position: relative !important;
+  padding-top: 0 !important;
+  margin-bottom: 18px !important;
+}
+
+body#appBody .form-group > label,
+body#appBody .bmd-form-group > label,
+body#appBody .bmd-form-group .bmd-label-floating,
+body#appBody .bmd-form-group .bmd-label-static,
+body#appBody label.bmd-label-floating,
+body#appBody label.bmd-label-static,
+body#appBody .is-focused .bmd-label-floating,
+body#appBody .is-filled .bmd-label-floating {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  margin: 0 0 6px 0 !important;
+  padding: 0 !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--text-secondary) !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+
+/* Fase 6: Adaptabilidad global de barras de filtros, grupos de botones y cabeceras de tarjetas
+   para que ningún botón (Buscar, Limpiar, Filtrar, Exportar) se corte en los bordes */
+body#appBody .card-header.d-flex {
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+body#appBody .card-header.d-flex > .d-flex {
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+body#appBody form .row > [class*="col-"] {
+  min-width: 0;
+}
+
+body#appBody form .row .btn.flex-fill,
+body#appBody form .row .btn.w-100 {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  min-width: 96px;
+  max-width: 100%;
+  box-sizing: border-box !important;
+}
+
+body#appBody .btn-group {
+  flex-wrap: wrap !important;
+  gap: 6px;
+}
+
+body#appBody nav {
+  max-width: none !important;
+}
+
+body#appBody .content > .container,
+body#appBody .content .container-fluid {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (min-width: 992px) {
+  body.sidebar-mini#appBody .main-panel {
+    width: calc(100% - 80px) !important;
+  }
+}
+
+/* =========================================================
+   Fase 7: Contraste garantizado en Modo Claro y Oscuro en
+   todos los dashboards, tarjetas KPI, tablas y mapas
+   ========================================================= */
+[data-theme="light"],
+body.light-edition {
+  --porco-ink: #0B1220;
+  --porco-muted: #52607A;
+  --porco-ivory: #F5F7FB;
+  --porco-border: #E2E8F0;
+}
+
+/* Tarjetas KPI con clases bg-*, degradados o color de fondo inline: mantienen fondo de marca y texto blanco en ambos temas */
+body#appBody .card.bg-primary,
+body#appBody .card.bg-success,
+body#appBody .card.bg-info,
+body#appBody .card.bg-warning,
+body#appBody .card.bg-danger,
+body#appBody .card.bg-secondary,
+body#appBody .card.bg-dark,
+body#appBody .card[style*="background-color"],
+body#appBody .card[style*="linear-gradient" i],
+body#appBody .mini-card[style*="linear-gradient" i] {
+  background: var(--grad-marca) !important;
+  color: var(--blanco) !important;
+  border-color: transparent !important;
+}
+
+body#appBody .card.bg-primary .card-body,
+body#appBody .card.bg-primary .card-body *,
+body#appBody .card.bg-success .card-body,
+body#appBody .card.bg-success .card-body *,
+body#appBody .card.bg-info .card-body,
+body#appBody .card.bg-info .card-body *,
+body#appBody .card.bg-warning .card-body,
+body#appBody .card.bg-warning .card-body *,
+body#appBody .card.bg-danger .card-body,
+body#appBody .card.bg-danger .card-body *,
+body#appBody .card.bg-secondary .card-body,
+body#appBody .card.bg-secondary .card-body *,
+body#appBody .card.bg-dark .card-body,
+body#appBody .card.bg-dark .card-body *,
+body#appBody .card[style*="background-color"] .card-body,
+body#appBody .card[style*="background-color"] .card-body *,
+body#appBody .card[style*="linear-gradient" i] .card-body,
+body#appBody .card[style*="linear-gradient" i] .card-body *:not(.btn):not(.badge),
+body#appBody .mini-card[style*="linear-gradient" i],
+body#appBody .mini-card[style*="linear-gradient" i] *:not(.btn):not(.badge) {
+  color: var(--blanco) !important;
+}
+
+/* Badges: contraste garantizado en Modo Claro y Modo Oscuro */
+body#appBody .badge-secondary,
+body#appBody .badge-dark,
+body#appBody .badge-light {
+  background: color-mix(in srgb, var(--azul-bright) 16%, var(--card)) !important;
+  color: var(--text) !important;
+  border: 1px solid color-mix(in srgb, var(--azul-bright) 42%, var(--border)) !important;
+}
+body#appBody .badge-success {
+  background: color-mix(in srgb, var(--verde) 16%, var(--card)) !important;
+  color: var(--estado-ok) !important;
+  border: 1px solid color-mix(in srgb, var(--verde) 45%, transparent) !important;
+}
+body#appBody .badge-warning {
+  background: color-mix(in srgb, var(--amarillo) 16%, var(--card)) !important;
+  color: var(--estado-aviso) !important;
+  border: 1px solid color-mix(in srgb, var(--amarillo) 45%, transparent) !important;
+}
+body#appBody .badge-danger {
+  background: color-mix(in srgb, var(--rojo) 16%, var(--card)) !important;
+  color: var(--estado-error) !important;
+  border: 1px solid color-mix(in srgb, var(--rojo) 45%, transparent) !important;
+}
+body#appBody #alertBadge.badge-danger {
+  background: var(--rojo) !important;
+  color: var(--blanco) !important;
+  border: none !important;
+}
+body#appBody .badge i,
+body#appBody .badge span,
+body#appBody .badge svg {
+  color: inherit !important;
+}
+
+/* Opciones de selectores (<select><option>) legibles en ambos temas */
+body#appBody select option,
+body#appBody .form-control option,
+body#appBody .custom-select option {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+}
+
+/* Botones adicionales (btn-rose, btn-outline-light en cabecera, paginación deshabilitada) */
+body#appBody .btn-rose {
+  background: var(--carmesi) !important;
+  border-color: var(--carmesi) !important;
+  color: var(--blanco) !important;
+  box-shadow: var(--shadow-glow-carmesi) !important;
+}
+body#appBody .card-header .btn-outline-light {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--blanco) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+body#appBody .card-header .btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: var(--blanco) !important;
+}
+body#appBody .page-item.disabled .page-link {
+  background: var(--card) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border) !important;
+  opacity: 0.6;
+}
+
+/* Bloques bg-light (usados en dashboard técnico y control grupal) adaptados a ambos temas */
+body#appBody .card.bg-light,
+body#appBody .card-body .bg-light {
+  background: color-mix(in srgb, var(--vino) 8%, var(--card)) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+body#appBody .card-body .bg-light *,
+body#appBody .card.bg-light .card-body * {
+  color: var(--text) !important;
+}
+body#appBody .card-body .bg-light .text-primary,
+body#appBody .card.bg-light .text-primary {
+  color: var(--carmesi) !important;
+}
+body#appBody .card-body .bg-light .text-muted {
+  color: var(--text-secondary) !important;
+}
+
+/* Evitar que textos con .text-light o colores claros inline se pierdan sobre tarjetas blancas en Modo Claro */
+[data-theme="light"] body#appBody .card-body .text-light:not(.badge):not(.btn),
+body.light-edition#appBody .card-body .text-light:not(.badge):not(.btn),
+[data-theme="light"] body#appBody .card-stats .card-category,
+body.light-edition#appBody .card-stats .card-category {
+  color: var(--text) !important;
+}
+
+[data-theme="light"] body#appBody .log-container .text-light,
+body.light-edition#appBody .log-container .text-light {
+  color: #E6EDF7 !important;
+}
+
+[data-theme="light"] body#appBody .table tbody,
+[data-theme="light"] body#appBody .table tbody td,
+body.light-edition#appBody .table tbody,
+body.light-edition#appBody .table tbody td {
+  color: var(--text) !important;
+}
+
+/* Mapa 2D subterráneo: conserva texto claro sobre su lienzo oscuro en ambos temas */
+body#appBody .mine-map .level-label,
+body#appBody .mine-map .level-pill,
+body#appBody .mine-map .gallery-name {
+  color: #E6EDF7 !important;
+}
+body#appBody .mine-map .text-muted {
+  color: #94A3B8 !important;
+}
+
+/* Fase 8: Encabezados ordenables, barra de paginación uniforme y detalle de trabajador */
+body#appBody .table thead th,
+body#appBody .table thead th a.sort-link,
+body#appBody .table thead th a.sort-link span,
+body#appBody .table thead th a.sort-link:visited,
+body.light-edition#appBody .table thead th a.sort-link,
+body.light-edition#appBody .table thead th a.sort-link span,
+body.dark-edition#appBody .table thead th a.sort-link,
+body.dark-edition#appBody .table thead th a.sort-link span {
+  color: #FFFFFF !important;
+}
+body#appBody .table thead th a.sort-link {
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+body#appBody .table thead th a.sort-link:hover,
+body#appBody .table thead th a.sort-link:hover span {
+  color: var(--cian) !important;
+}
+body#appBody .table thead th a.sort-link .sort-icon {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  color: #FFFFFF !important;
+}
+body#appBody .table thead th a.sort-link.is-active .sort-icon {
+  opacity: 1;
+  color: var(--cian) !important;
+}
+body#appBody .btn span,
+body#appBody .btn i {
+  color: inherit !important;
+}
+
+/* Ajuste limpio para selects e inputs en barras de filtro */
+body#appBody .form-control,
+body#appBody select.form-control {
+  min-height: 38px;
+  line-height: 1.4;
+}
+
+body#appBody .table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--vino) 7%, var(--card));
+  border: 1px solid var(--border);
+}
+body#appBody .table-toolbar label {
+  margin: 0 !important;
+  font-size: 0.85rem !important;
+  font-weight: 600;
+  color: var(--text-secondary) !important;
+  white-space: nowrap;
+}
+body#appBody .table-toolbar select.form-control-sm {
+  min-height: 36px !important;
+  padding: 4px 10px !important;
+  width: auto !important;
+}
+
+body#appBody .table-pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+body#appBody .table-pagination-bar .pagination {
+  margin-bottom: 0 !important;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+body#appBody .detail-kv-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px 18px;
+}
+body#appBody .detail-kv-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--azul) 6%, var(--card));
+  border: 1px solid var(--border);
+}
+body#appBody .detail-kv-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+body#appBody .detail-kv-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* Tabla compacta de Trabajadores y botones discretos de acción */
+body#appBody .table-workers-compact th,
+body#appBody .table-workers-compact td {
+  vertical-align: middle !important;
+}
+body#appBody .table-workers-compact thead th {
+  padding: 9px 10px !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+body#appBody .table-workers-compact tbody td {
+  padding: 6px 10px !important;
+  font-size: 0.84rem !important;
+  line-height: 1.3 !important;
+}
+body#appBody .table-workers-compact .worker-col-id {
+  width: 56px;
+  white-space: nowrap;
+  text-align: center;
+}
+body#appBody .table-workers-compact .worker-col-name,
+body#appBody .table-workers-compact .worker-col-ci {
+  white-space: nowrap;
+}
+body#appBody .table-workers-compact .worker-col-meta {
+  min-width: 110px;
+  max-width: 190px;
+}
+body#appBody .table-workers-compact .worker-col-estado {
+  width: 88px;
+  white-space: nowrap;
+  text-align: center;
+}
+body#appBody .table-workers-compact .worker-col-estado .badge {
+  padding: 3px 8px !important;
+  font-size: 0.70rem !important;
+}
+body#appBody .workers-filter-bar .form-control,
+body#appBody .workers-filter-bar select.form-control {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 6px 12px !important;
+  line-height: 1.4 !important;
+  font-size: 0.86rem !important;
+  background-image: none !important;
+}
+body#appBody .workers-filter-bar .btn {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 14px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+body#appBody .table-workers-compact .worker-actions-cell {
+  width: 1%;
+  min-width: 222px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+body#appBody .table .btn-worker-action,
+body#appBody .btn-table-icon {
+  padding: 0 !important;
+  font-size: 0.85rem !important;
+  line-height: 1 !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  min-width: 32px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+}
+body#appBody .table .btn-worker-sos {
+  width: auto !important;
+  min-width: 40px !important;
+  padding: 0 8px !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em;
+}
+body#appBody .btn-outline-info.btn-worker-action,
+body#appBody .btn-outline-info.btn-table-icon {
+  color: var(--azul-bright) !important;
+  border-color: color-mix(in srgb, var(--azul-bright) 60%, var(--border)) !important;
+}
+body#appBody .btn-outline-info.btn-worker-action:hover,
+body#appBody .btn-outline-info.btn-table-icon:hover {
+  background: color-mix(in srgb, var(--azul-bright) 14%, var(--card)) !important;
+}
+body#appBody .btn-outline-danger.btn-worker-action {
+  color: var(--rojo) !important;
+  border-color: color-mix(in srgb, var(--rojo) 60%, var(--border)) !important;
+}
+body#appBody .btn-outline-danger.btn-worker-action:hover {
+  background: color-mix(in srgb, var(--rojo) 12%, var(--card)) !important;
+}
+
+
+
+
+

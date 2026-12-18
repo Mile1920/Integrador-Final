@@ -1,0 +1,403 @@
+/* Sidebar Rediseño Mina Porco - Fase 2 */
+.sidebar {
+  background: var(--grad-vino-azul) !important;
+  box-shadow: var(--shadow-soft);
+}
+
+.sidebar .logo {
+  background: linear-gradient(90deg, var(--vino-deep) 0%, rgba(30, 58, 138, 0.4) 100%);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.3);
+  height: 70px;
+  min-height: 70px;
+  padding: 0 16px !important;
+}
+
+.sidebar .logo::after {
+  display: none !important;
+}
+
+.sidebar .logo .simple-text.logo-normal {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #FFFFFF !important;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 4px 0 !important;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar .logo .simple-text .logo-mini {
+  display: none;
+}
+
+.sidebar .logo .simple-text .logo-full {
+  display: inline-block;
+}
+
+.sidebar .sidebar-wrapper {
+  background: transparent !important;
+  height: calc(100vh - 70px) !important;
+  max-height: calc(100vh - 70px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-bottom: 24px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.sidebar .sidebar-wrapper::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar .sidebar-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+}
+.sidebar .sidebar-wrapper > .ps__rail-x,
+.sidebar .sidebar-wrapper > .ps__rail-y {
+  display: none !important;
+}
+
+.sidebar .nav {
+  margin-top: 1rem;
+}
+
+.sidebar .nav li > a {
+  margin: 4px 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  transition: background 0.2s ease, color 0.2s ease, padding 0.25s ease;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px;
+  color: #FFFFFF !important;
+  background: transparent;
+}
+
+.sidebar .nav li > a:hover {
+  background: rgba(196, 48, 90, 0.25) !important;
+  box-shadow: 0 4px 20px rgba(196, 48, 90, 0.2);
+}
+
+.sidebar .nav li.active > a {
+  background: linear-gradient(90deg, var(--carmesi) 0%, rgba(196, 48, 90, 0.8) 100%) !important;
+  box-shadow: var(--shadow-glow-carmesi);
+  font-weight: 600;
+}
+
+.sidebar .nav li.active > a:hover {
+  background: linear-gradient(90deg, var(--carmesi) 0%, var(--carmesi) 100%) !important;
+}
+
+.sidebar .nav li > a .sidebar-text {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  color: #FFFFFF !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar .nav li > a svg,
+.sidebar .nav li > a .sidebar-icon {
+  flex: 0 0 22px !important;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #22D3EE !important;
+  transition: color 0.2s ease;
+}
+
+.sidebar .sidebar-close-mobile {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sidebar .nav li.active > a svg,
+.sidebar .nav li.active > a .sidebar-icon {
+  color: #FFFFFF !important;
+}
+
+.sidebar .nav li > a:hover svg,
+.sidebar .nav li > a:hover .sidebar-icon {
+  color: #FFFFFF !important;
+}
+
+/* =========================================================
+   Fase A: botón hamburguesa de la barra superior
+   ========================================================= */
+body#appBody .sidebar-toggle-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0 10px 0 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+  transition: background 200ms ease;
+}
+
+body#appBody .sidebar-toggle-btn:hover,
+body#appBody .sidebar-toggle-btn:focus {
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+body#appBody .sidebar-toggle-btn .sidebar-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #FFFFFF;
+  transition: transform 250ms ease, opacity 200ms ease;
+}
+
+html.sidebar-mini body#appBody .sidebar-toggle-btn .sidebar-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+html.sidebar-mini body#appBody .sidebar-toggle-btn .sidebar-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+html.sidebar-mini body#appBody .sidebar-toggle-btn .sidebar-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================================
+   Fase A: escritorio - contraer a solo iconos y transición suave
+   ========================================================= */
+@media (min-width: 992px) {
+  body#appBody .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 260px;
+    z-index: 1035;
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body#appBody .sidebar .sidebar-wrapper {
+    width: 100% !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  body#appBody .main-panel {
+    width: calc(100% - 260px) !important;
+    margin-left: 260px !important;
+    float: none !important;
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body#appBody .navbar.fixed-top,
+  body#appBody .main-panel > .navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 260px !important;
+    right: 0 !important;
+    width: calc(100% - 260px) !important;
+    margin-left: 0 !important;
+    min-height: 70px;
+    z-index: 1030 !important;
+    transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html.sidebar-mini body#appBody .sidebar {
+    width: 80px;
+  }
+
+  html.sidebar-mini body#appBody .sidebar .sidebar-wrapper {
+    width: 80px !important;
+  }
+
+  html.sidebar-mini body#appBody .sidebar .logo {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  html.sidebar-mini body#appBody .sidebar .logo .simple-text.logo-normal {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  html.sidebar-mini body#appBody .sidebar .logo .simple-text .logo-full {
+    display: none !important;
+  }
+
+  html.sidebar-mini body#appBody .sidebar .logo .simple-text .logo-mini {
+    display: inline-block !important;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+  }
+
+  html.sidebar-mini body#appBody .sidebar .nav li > a {
+    justify-content: center !important;
+    gap: 0 !important;
+    padding: 12px !important;
+    margin: 4px 10px !important;
+  }
+
+  /* Solo se oculta el texto; el icono permanece centrado */
+  html.sidebar-mini body#appBody .sidebar .nav li > a .sidebar-text {
+    display: none !important;
+  }
+
+  html.sidebar-mini body#appBody .sidebar .nav li > a .sidebar-icon {
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* El panel principal y la barra superior se ajustan al ancho del sidebar contraído */
+  html.sidebar-mini body#appBody .main-panel {
+    width: calc(100% - 80px) !important;
+    margin-left: 80px !important;
+  }
+
+  html.sidebar-mini body#appBody .navbar.fixed-top,
+  html.sidebar-mini body#appBody .main-panel > .navbar {
+    left: 80px !important;
+    width: calc(100% - 80px) !important;
+  }
+}
+
+/* Tooltip flotante para estado contraído en escritorio */
+.sidebar-floating-tooltip {
+  position: fixed;
+  z-index: 1060;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--vino-deep, #1F0A16);
+  color: #FFFFFF;
+  border: 1px solid var(--cian, #22D3EE);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.sidebar-floating-tooltip.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================================
+   Fase A: móvil - cajón deslizable y capa de cierre
+   ========================================================= */
+@media (max-width: 991px) {
+  body#appBody .navbar.fixed-top,
+  body#appBody .main-panel > .navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  body#appBody .main-panel {
+    width: 100% !important;
+    margin-left: 0 !important;
+    float: none !important;
+  }
+
+  body#appBody .sidebar {
+    width: 260px !important;
+    max-width: 82vw;
+    left: 0 !important;
+    right: auto !important;
+    z-index: 1045 !important;
+    transform: translate3d(-100%, 0, 0);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body#appBody .sidebar .sidebar-wrapper {
+    width: 100% !important;
+  }
+
+  html.nav-open body#appBody .sidebar {
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  .sidebar .nav li > a {
+    margin: 4px 8px;
+  }
+
+  /* El overlay queda por debajo del sidebar (z-index 1045) para que sus enlaces sean clicables */
+  body#appBody .sidebar-overlay {
+    z-index: 1040;
+  }
+}
+
+/* Overlay del cajón móvil */
+body#appBody .sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+  z-index: 1040;
+}
+
+html.nav-open body#appBody .sidebar-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Cerrar sesión */
+.sidebar .nav li > a.text-danger {
+  color: #FCA5A5 !important;
+}
+
+.sidebar .nav li > a.text-danger svg {
+  color: #FCA5A5 !important;
+}
+
+.sidebar .nav li > a.text-danger:hover {
+  background: rgba(239, 68, 68, 0.25) !important;
+}
+
+.sidebar .nav li > a.text-danger:hover,
+.sidebar .nav li > a.text-danger:hover span {
+  color: #FEE2E2 !important;
+}
+
+.sidebar .nav li > a.text-danger:hover svg {
+  color: #FEE2E2 !important;
+}

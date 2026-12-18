@@ -1,0 +1,52 @@
+{
+  "source_type": "kaggle_worker_vitals",
+  "dataset": "patient_vitals_monitoring.csv",
+  "origin_label": "Patient Healthcare Monitoring System - Signos Vitales (gourangomandal Kaggle)",
+  "rows_raw": 60000,
+  "rows_clean": 60000,
+  "features": [
+    "heart_rate_bpm",
+    "spo2_pct",
+    "systolic_bp_mmhg",
+    "diastolic_bp_mmhg",
+    "pulse_pressure_mmhg",
+    "body_temp_c",
+    "fall_detected",
+    "data_accuracy_pct"
+  ],
+  "experiments": [
+    {
+      "contamination": 0.01,
+      "normal_count": 59400,
+      "anomaly_count": 600,
+      "anomaly_rate": 0.01,
+      "score_min": -0.071083,
+      "score_median": 0.138537,
+      "score_max": 0.209589
+    },
+    {
+      "contamination": 0.02,
+      "normal_count": 58800,
+      "anomaly_count": 1200,
+      "anomaly_rate": 0.02,
+      "score_min": -0.087448,
+      "score_median": 0.122173,
+      "score_max": 0.193224
+    },
+    {
+      "contamination": 0.05,
+      "normal_count": 57000,
+      "anomaly_count": 3000,
+      "anomaly_rate": 0.05,
+      "score_min": -0.114583,
+      "score_median": 0.095037,
+      "score_max": 0.166088
+    }
+  ],
+  "selected_configuration": {
+    "n_estimators": 200,
+    "contamination": 0.02,
+    "random_state": 42
+  },
+  "note": "Configuración experimental de referencia; requiere validación continua antes de uso productivo."
+}

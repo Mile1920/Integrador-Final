@@ -1,0 +1,54 @@
+{
+  "source_type": "kaggle_landslide_catalog",
+  "dataset": "Global_Landslide_Catalog_Export.csv",
+  "origin_label": "NASA Global Landslide Catalog Export (pratul007 Kaggle reference)",
+  "rows_raw": 11033,
+  "rows_clean": 11033,
+  "features": [
+    "latitude",
+    "longitude",
+    "fatality_log1p",
+    "injury_log1p",
+    "gazeteer_distance_log1p",
+    "admin_population_log1p",
+    "size_ordinal",
+    "event_month",
+    "event_hour",
+    "is_mine_setting"
+  ],
+  "experiments": [
+    {
+      "contamination": 0.01,
+      "normal_count": 10922,
+      "anomaly_count": 111,
+      "anomaly_rate": 0.010061,
+      "score_min": -0.121881,
+      "score_median": 0.182753,
+      "score_max": 0.251587
+    },
+    {
+      "contamination": 0.02,
+      "normal_count": 10812,
+      "anomaly_count": 221,
+      "anomaly_rate": 0.020031,
+      "score_min": -0.146397,
+      "score_median": 0.158238,
+      "score_max": 0.227072
+    },
+    {
+      "contamination": 0.05,
+      "normal_count": 10481,
+      "anomaly_count": 552,
+      "anomaly_rate": 0.050032,
+      "score_min": -0.1887,
+      "score_median": 0.115935,
+      "score_max": 0.184769
+    }
+  ],
+  "selected_configuration": {
+    "n_estimators": 237,
+    "contamination": 0.06,
+    "random_state": 52
+  },
+  "note": "Configuración experimental de referencia; requiere validación continua antes de uso productivo."
+}

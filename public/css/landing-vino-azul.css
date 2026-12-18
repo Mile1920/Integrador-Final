@@ -1,0 +1,351 @@
+/* =========================================================
+   Landing pública y login - lenguaje visual vino + azul
+   Usa solo variables de design-tokens.css (sin hex sueltos).
+   ========================================================= */
+
+body.lp {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--grad-fondo-continuo);
+  background-attachment: scroll;
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Halos radiales fijos: vino arriba a la izquierda, azul abajo a la derecha */
+body.lp::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 900px 520px at 0% 0%, color-mix(in srgb, var(--vino-2) 20%, transparent), transparent 60%),
+    radial-gradient(ellipse 1000px 560px at 100% 100%, color-mix(in srgb, var(--azul-bright) 18%, transparent), transparent 60%);
+}
+body.lp > * { position: relative; z-index: 1; }
+
+.lp a { color: inherit; }
+.lp h1, .lp h2, .lp h3, .lp h4 { font-family: var(--font-heading); }
+
+.lp-salto {
+  position: absolute; top: -100px; left: 12px; z-index: 100;
+  padding: 10px 16px; border-radius: var(--radius);
+  background: var(--carmesi); color: var(--blanco); text-decoration: none;
+}
+.lp-salto:focus { top: 12px; }
+
+/* ---------- Cabecera ---------- */
+.lp-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--vino-deep) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  border-image: var(--grad-marca) 1;
+}
+.lp-nav {
+  max-width: 1280px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.lp-brand {
+  display: inline-flex; align-items: center; gap: 12px;
+  white-space: nowrap; text-decoration: none; color: var(--blanco);
+}
+.lp-brand img { width: 44px; height: 44px; object-fit: contain; flex: none; }
+.lp-brand h1 {
+  margin: 0; font-size: 1.15rem; font-weight: 700; white-space: nowrap; color: var(--blanco);
+}
+.lp-links { display: flex; align-items: center; gap: 6px; }
+.lp-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  color: var(--on-marca-secundario); text-decoration: none; font-weight: 500;
+  border-radius: var(--radius); transition: background 200ms ease, color 200ms ease;
+  white-space: nowrap;
+}
+.lp-links a:hover { color: var(--blanco); background: color-mix(in srgb, var(--azul-bright) 22%, transparent); }
+.lp-links a.lp-btn { color: var(--blanco); margin-left: 6px; }
+.lp-theme {
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--blanco) 25%, transparent);
+  background: transparent; color: var(--blanco); border-radius: var(--radius); cursor: pointer;
+}
+.lp-theme:hover { background: color-mix(in srgb, var(--blanco) 12%, transparent); }
+.lp-burger {
+  display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--blanco) 25%, transparent);
+  background: transparent; color: var(--blanco); border-radius: var(--radius); cursor: pointer;
+}
+.lp-acciones { display: flex; align-items: center; gap: 8px; }
+
+/* ---------- Botones ---------- */
+.lp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 22px; border: none; border-radius: var(--radius);
+  background: var(--carmesi); color: var(--blanco); font-weight: 600; font-size: 0.98rem;
+  text-decoration: none; cursor: pointer; box-shadow: var(--shadow-glow-carmesi);
+  transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+.lp-btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--carmesi) 88%, var(--blanco)); }
+.lp-btn-sec {
+  position: relative; background: transparent; box-shadow: none; color: var(--blanco);
+  border: 1px solid transparent;
+}
+.lp-btn-sec::before {
+  content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit;
+  background: var(--grad-marca);
+  -webkit-mask: linear-gradient(var(--blanco) 0 0) content-box, linear-gradient(var(--blanco) 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.lp-btn-sec:hover { background: color-mix(in srgb, var(--azul-bright) 18%, transparent); }
+
+/* ---------- Hero ---------- */
+.lp-hero {
+  position: relative; overflow: hidden; text-align: center;
+  padding: 120px 24px 150px;
+  background: var(--grad-marca);
+  color: var(--blanco);
+}
+.lp-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 560px 320px at 12% 18%, color-mix(in srgb, var(--carmesi) 35%, transparent), transparent 70%),
+    radial-gradient(ellipse 620px 360px at 88% 85%, color-mix(in srgb, var(--azul-bright) 38%, transparent), transparent 70%);
+}
+.lp-topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.16; }
+.lp-hero-content { position: relative; max-width: 860px; margin: 0 auto; }
+.lp-hero h2 {
+  margin: 0 0 20px; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; color: var(--blanco);
+}
+.lp-hero p { margin: 0 auto; max-width: 720px; font-size: 1.12rem; line-height: 1.7; color: var(--on-marca-secundario); }
+.lp-hero .lp-btn-row { margin-top: 32px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* Divisores SVG entre secciones */
+.lp-divisor { display: block; width: 100%; height: 70px; margin-top: -1px; }
+.lp-divisor-hero { position: absolute; left: 0; bottom: -1px; z-index: 2; fill: var(--bg); }
+
+/* ---------- Secciones ---------- */
+.lp-section { padding: 90px 24px; position: relative; }
+.lp-section > .lp-wrap { max-width: 1180px; margin: 0 auto; }
+.lp-section-azul { background: color-mix(in srgb, var(--azul) 22%, var(--bg)); }
+.lp-section-vino { background: color-mix(in srgb, var(--vino-deep) 88%, var(--bg)); }
+.lp-section-grad { background: var(--grad-vino-azul); }
+.lp-section-grad, .lp-section-grad h2, .lp-section-grad h4 { color: var(--blanco); }
+.lp-title {
+  text-align: center; margin: 0 0 14px; font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--text);
+}
+.lp-title::after {
+  content: ''; display: block; width: 72px; height: 4px; margin: 14px auto 0; border-radius: 4px;
+  background: var(--grad-marca);
+}
+.lp-section-grad .lp-title { color: var(--blanco); }
+.lp-section-vino .lp-title, .lp-section-azul .lp-title { color: var(--text); }
+
+/* ---------- Tarjetas ---------- */
+.lp-grid { display: grid; gap: 24px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.lp-card {
+  position: relative; overflow: hidden; padding: 32px 26px 28px;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.lp-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad-vino-azul-horizontal);
+}
+.lp-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft), 0 0 36px color-mix(in srgb, var(--vino-2) 30%, transparent); }
+.lp-card h3, .lp-card h4 { margin: 18px 0 10px; font-size: 1.15rem; color: var(--text); }
+.lp-card p { margin: 0; color: var(--text-secondary); line-height: 1.65; }
+.lp-icon {
+  width: 56px; height: 56px; border-radius: var(--radius); display: inline-flex;
+  align-items: center; justify-content: center; color: var(--blanco);
+  background: linear-gradient(135deg, var(--vino) 0%, var(--carmesi) 100%);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--vino) 45%, transparent);
+}
+.lp-icon svg { width: 28px; height: 28px; }
+
+/* Resumen (antes "stats") */
+.lp-stats { padding: 0 24px 20px; margin-top: -60px; position: relative; z-index: 3; }
+.lp-stats .lp-grid { max-width: 1180px; margin: 0 auto; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.lp-stat { text-align: center; padding: 28px 20px; }
+.lp-stat .lp-icon { margin: 0 auto; }
+.lp-stat strong { display: block; margin-top: 16px; font-family: var(--font-heading); font-size: 1.3rem; color: var(--text); }
+.lp-stat span.lp-sub { display: block; margin-top: 4px; color: var(--text-secondary); font-size: 0.92rem; }
+
+/* ---------- Pasos ---------- */
+.lp-steps { display: grid; gap: 24px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.lp-step { text-align: center; padding: 34px 22px 26px; }
+.lp-num {
+  width: 56px; height: 56px; margin: 0 auto; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem;
+  color: var(--dorado); border: 2px solid var(--dorado);
+  background: color-mix(in srgb, var(--vino-deep) 70%, transparent);
+}
+.lp-section-grad .lp-card { background: color-mix(in srgb, var(--vino-deep) 60%, transparent); border-color: color-mix(in srgb, var(--blanco) 16%, transparent); }
+.lp-section-grad .lp-card h4 { color: var(--blanco); }
+.lp-section-grad .lp-card p { color: var(--on-marca-secundario); }
+
+/* ---------- Footer ---------- */
+.lp-footer {
+  position: relative; padding: 64px 24px 24px; color: var(--on-marca-secundario);
+  background: var(--vino-deep);
+  border-top: 2px solid transparent; border-image: var(--grad-marca) 1;
+}
+.lp-footer-grid { max-width: 1180px; margin: 0 auto; display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.lp-footer h3 { margin: 0 0 14px; font-size: 1.1rem; color: var(--blanco); }
+.lp-footer p { margin: 0; line-height: 1.7; color: var(--on-marca-secundario); }
+.lp-footer ul { list-style: none; margin: 0; padding: 0; }
+.lp-footer li { margin-bottom: 8px; color: var(--on-marca-secundario); }
+.lp-footer a { color: var(--on-marca-secundario); text-decoration: none; display: inline-block; padding: 4px 0; }
+.lp-footer a:hover { color: var(--cian); }
+.lp-footer-bottom {
+  max-width: 1180px; margin: 40px auto 0; padding-top: 20px; text-align: center;
+  border-top: 1px solid color-mix(in srgb, var(--blanco) 16%, transparent);
+}
+.lp-footer-bottom p { font-size: 0.9rem; }
+
+.lp a:focus-visible, .lp button:focus-visible { outline: 2px solid var(--cian); outline-offset: 3px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1099px) {
+  .lp-burger { display: inline-flex; }
+  .lp-links {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    padding: 12px 24px 20px; gap: 4px; display: none;
+    background: var(--vino-deep); border-bottom: 1px solid var(--border);
+  }
+  .lp-links.abierto { display: flex; }
+  .lp-links a { justify-content: flex-start; }
+  .lp-links a.lp-btn { justify-content: center; margin: 8px 0 0; }
+}
+@media (max-width: 480px) {
+  .lp-brand h1 { font-size: 1rem; }
+  .lp-brand img { width: 38px; height: 38px; }
+  .lp-nav { padding: 8px 14px; }
+  .lp-hero { padding: 90px 18px 130px; }
+  .lp-section { padding: 64px 18px; }
+}
+
+/* =========================================================
+   Login: dos columnas
+   ========================================================= */
+body.lp-login { display: block; padding: 0; }
+.lg-shell { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
+.lg-panel {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  padding: 64px 56px; color: var(--blanco); background: var(--grad-marca);
+}
+.lg-panel::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 480px 300px at 10% 10%, color-mix(in srgb, var(--carmesi) 35%, transparent), transparent 70%),
+    radial-gradient(ellipse 560px 340px at 95% 95%, color-mix(in srgb, var(--azul-bright) 38%, transparent), transparent 70%);
+}
+.lg-panel > * { position: relative; }
+.lg-marca { display: flex; align-items: center; gap: 18px; }
+.lg-marca img { width: 84px; height: 84px; object-fit: contain; }
+.lg-marca h1 { margin: 0; font-size: 1.7rem; color: var(--blanco); }
+.lg-marca p { margin: 4px 0 0; color: var(--on-marca-secundario); }
+.lg-frase {
+  margin: 48px 0 0; max-width: 420px; font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.4;
+  color: var(--blanco);
+}
+.lg-form-col { display: flex; align-items: center; justify-content: center; padding: 48px 28px; background: var(--bg); }
+.lg-card { width: 100%; max-width: 440px; }
+.lg-card .error {
+  margin: 8px 0 14px; padding: 12px 14px; border-radius: var(--radius); font-size: 0.92rem;
+  color: var(--estado-error); background: color-mix(in srgb, var(--rojo) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rojo) 40%, transparent);
+}
+.lg-card .input-group { position: relative; margin: 0 0 14px; display: block; }
+.lg-card .input-group input {
+  width: 100%; min-height: 48px; padding: 0 48px 0 16px; box-sizing: border-box;
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 1rem; font-family: var(--font-body);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.lg-card .input-group input::placeholder { color: var(--text-secondary); }
+.lg-card .input-group input:focus {
+  outline: none; border-color: var(--cian);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cian) 22%, transparent);
+}
+.lg-card .toggle-password {
+  position: absolute; right: 4px; top: 2px; width: 44px; height: 44px; border: 0; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-secondary);
+}
+.lg-card .toggle-password:hover { color: var(--text); }
+.lg-card .btn-login {
+  width: 100%; min-height: 48px; border: none; border-radius: var(--radius); cursor: pointer;
+  background: var(--carmesi); color: var(--blanco); font-weight: 700; font-size: 1.05rem;
+  box-shadow: var(--shadow-glow-carmesi); transition: transform 200ms ease, opacity 200ms ease;
+  margin-top: 6px;
+}
+.lg-card .btn-login:hover:not(:disabled) { transform: translateY(-2px); }
+.lg-card .btn-login:disabled { opacity: 0.75; cursor: wait; }
+.lg-pie { text-align: center; margin-top: 28px; color: var(--text-secondary); font-size: 0.95rem; }
+.lg-pie p { margin: 6px 0; color: var(--text-secondary); }
+.lg-pie a { color: var(--azul-bright); text-decoration: none; font-weight: 600; }
+.lg-pie a:hover { text-decoration: underline; }
+[data-theme="light"] .lg-pie a { color: var(--azul); }
+
+@media (max-width: 860px) {
+  .lg-shell { grid-template-columns: 1fr; }
+  .lg-panel { padding: 36px 24px 40px; }
+  .lg-frase { margin-top: 24px; font-size: 1.2rem; }
+  .lg-marca img { width: 60px; height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *, .lp *::before, .lp *::after { transition: none !important; animation: none !important; }
+  .lp-btn:hover, .lp-card:hover { transform: none; }
+}
+
+/* Ajustes tras revisión visual */
+.lp button, .lp .lp-btn, .lp-card .btn-login { font-family: var(--font-body); }
+/* El logotipo es rojo oscuro: se apoya en una ficha clara para conservar contraste sobre vino/azul */
+.lp-brand img, .lg-marca img {
+  background: color-mix(in srgb, var(--blanco) 94%, transparent);
+  border-radius: var(--radius);
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+/* ---------- Sección Inteligencia Artificial y Machine Learning ---------- */
+.lp-lead {
+  max-width: 820px;
+  margin: 18px auto 0;
+  text-align: center;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 1.04rem;
+}
+.lp-ai-flow {
+  margin: 34px auto 10px;
+  padding: 20px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  max-width: 980px;
+}
+.lp-ai-flow-caption {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.lp-ai-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cian);
+  margin-top: 14px;
+}
+[data-theme="light"] .lp-ai-badge {
+  color: var(--azul);
+}

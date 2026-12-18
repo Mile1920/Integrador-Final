@@ -1,0 +1,188 @@
+{
+  "dataset": "gourangomandal/patient-data-healthcare-monitoring-system",
+  "source_file": "C:\\Users\\MaiMi\\.cache\\kagglehub\\datasets\\gourangomandal\\patient-data-healthcare-monitoring-system\\versions\\1\\Synthetic_patient-HealthCare-Monitoring_dataset.csv",
+  "curated_copy": "C:\\laragon\\www\\MinaPorcoIntegrador\\machine_learning\\datasets\\patient_vitals_monitoring.csv",
+  "rows": 60000,
+  "columns": [
+    "Patient Number",
+    "Heart Rate (bpm)",
+    "SpO2 Level (%)",
+    "Systolic Blood Pressure (mmHg)",
+    "Diastolic Blood Pressure (mmHg)",
+    "Body Temperature (°C)",
+    "Fall Detection",
+    "Predicted Disease",
+    "Data Accuracy (%)",
+    "Heart Rate Alert",
+    "SpO2 Level Alert",
+    "Blood Pressure Alert",
+    "Temperature Alert"
+  ],
+  "exact_duplicate_rows": 0,
+  "patient_number_duplicates": 0,
+  "column_analysis": {
+    "Patient Number": {
+      "dtype": "int64",
+      "nulls": 0,
+      "unique_count": 60000,
+      "min": 1.0,
+      "p01": 600.99,
+      "q1": 15000.75,
+      "median": 30000.5,
+      "q3": 45000.25,
+      "p99": 59400.01,
+      "max": 60000.0,
+      "mean": 30000.5,
+      "std": 17320.652413,
+      "iqr_outliers": 0
+    },
+    "Heart Rate (bpm)": {
+      "dtype": "int64",
+      "nulls": 0,
+      "unique_count": 90,
+      "min": 50.0,
+      "p01": 60.0,
+      "q1": 82.0,
+      "median": 95.0,
+      "q3": 106.0,
+      "p99": 138.0,
+      "max": 139.0,
+      "mean": 94.57115,
+      "std": 18.376105,
+      "iqr_outliers": 0
+    },
+    "SpO2 Level (%)": {
+      "dtype": "int64",
+      "nulls": 0,
+      "unique_count": 17,
+      "min": 84.0,
+      "p01": 85.0,
+      "q1": 92.0,
+      "median": 96.0,
+      "q3": 98.0,
+      "p99": 100.0,
+      "max": 100.0,
+      "mean": 94.553433,
+      "std": 3.843543,
+      "iqr_outliers": 0
+    },
+    "Systolic Blood Pressure (mmHg)": {
+      "dtype": "int64",
+      "nulls": 0,
+      "unique_count": 110,
+      "min": 90.0,
+      "p01": 90.0,
+      "q1": 116.0,
+      "median": 138.0,
+      "q3": 161.0,
+      "p99": 197.0,
+      "max": 199.0,
+      "mean": 139.152733,
+      "std": 26.933776,
+      "iqr_outliers": 0
+    },
+    "Diastolic Blood Pressure (mmHg)": {
+      "dtype": "int64",
+      "nulls": 0,
+      "unique_count": 81,
+      "min": 50.0,
+      "p01": 50.0,
+      "q1": 75.0,
+      "median": 89.0,
+      "q3": 102.0,
+      "p99": 128.0,
+      "max": 130.0,
+      "mean": 88.954633,
+      "std": 17.856562,
+      "iqr_outliers": 0
+    },
+    "Body Temperature (°C)": {
+      "dtype": "float64",
+      "nulls": 0,
+      "unique_count": 44,
+      "min": 35.0,
+      "p01": 35.7,
+      "q1": 36.7,
+      "median": 37.0,
+      "q3": 37.6,
+      "p99": 38.5,
+      "max": 39.3,
+      "mean": 37.121432,
+      "std": 0.626535,
+      "iqr_outliers": 135
+    },
+    "Fall Detection": {
+      "dtype": "str",
+      "nulls": 0,
+      "unique_count": 2,
+      "top_values": {
+        "No": 56926,
+        "Yes": 3074
+      }
+    },
+    "Predicted Disease": {
+      "dtype": "str",
+      "nulls": 0,
+      "unique_count": 5,
+      "top_values": {
+        "Diabetes Mellitus": 12167,
+        "Heart Disease": 12044,
+        "Healthy": 11973,
+        "Hypertension": 11928,
+        "Asthma": 11888
+      }
+    },
+    "Data Accuracy (%)": {
+      "dtype": "int64",
+      "nulls": 0,
+      "unique_count": 16,
+      "min": 85.0,
+      "p01": 85.0,
+      "q1": 89.0,
+      "median": 93.0,
+      "q3": 97.0,
+      "p99": 100.0,
+      "max": 100.0,
+      "mean": 92.511417,
+      "std": 4.609298,
+      "iqr_outliers": 0
+    },
+    "Heart Rate Alert": {
+      "dtype": "str",
+      "nulls": 0,
+      "unique_count": 2,
+      "top_values": {
+        "NORMAL": 36992,
+        "ABNORMAL": 23008
+      }
+    },
+    "SpO2 Level Alert": {
+      "dtype": "str",
+      "nulls": 0,
+      "unique_count": 2,
+      "top_values": {
+        "NORMAL": 34770,
+        "ABNORMAL": 25230
+      }
+    },
+    "Blood Pressure Alert": {
+      "dtype": "str",
+      "nulls": 0,
+      "unique_count": 2,
+      "top_values": {
+        "ABNORMAL": 33470,
+        "NORMAL": 26530
+      }
+    },
+    "Temperature Alert": {
+      "dtype": "str",
+      "nulls": 0,
+      "unique_count": 2,
+      "top_values": {
+        "NORMAL": 44656,
+        "ABNORMAL": 15344
+      }
+    }
+  },
+  "leakage_and_feature_notes": "Excluir 'Patient Number' (identificador único), 'Predicted Disease' (etiqueta clínica derivada) y las columnas '* Alert' como features de entrada de Isolation Forest para evitar fuga de información. Las alertas del dataset se conservan únicamente como referencia informativa en el reporte del sistema."
+}

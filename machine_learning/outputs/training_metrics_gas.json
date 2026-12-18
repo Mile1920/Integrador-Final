@@ -1,0 +1,63 @@
+{
+  "source_type": "kaggle_gas_sensor_array",
+  "dataset": "gas_sensor_dynamic_sample.csv",
+  "origin_label": "UCI Gas Sensor Array Under Dynamic Gas Mixtures (uciml Kaggle)",
+  "rows_raw": 12000,
+  "rows_clean": 12000,
+  "features": [
+    "co_conc_ppm",
+    "methane_conc_ppm",
+    "ethylene_conc_ppm",
+    "ch_1",
+    "ch_2",
+    "ch_3",
+    "ch_4",
+    "ch_5",
+    "ch_6",
+    "ch_7",
+    "ch_8",
+    "ch_9",
+    "ch_10",
+    "ch_11",
+    "ch_12",
+    "ch_13",
+    "ch_14",
+    "ch_15",
+    "ch_16"
+  ],
+  "experiments": [
+    {
+      "contamination": 0.01,
+      "normal_count": 11880,
+      "anomaly_count": 120,
+      "anomaly_rate": 0.01,
+      "score_min": -0.067963,
+      "score_median": 0.151659,
+      "score_max": 0.191611
+    },
+    {
+      "contamination": 0.02,
+      "normal_count": 11760,
+      "anomaly_count": 240,
+      "anomaly_rate": 0.02,
+      "score_min": -0.098092,
+      "score_median": 0.121531,
+      "score_max": 0.161483
+    },
+    {
+      "contamination": 0.05,
+      "normal_count": 11400,
+      "anomaly_count": 600,
+      "anomaly_rate": 0.05,
+      "score_min": -0.135162,
+      "score_median": 0.084461,
+      "score_max": 0.124413
+    }
+  ],
+  "selected_configuration": {
+    "n_estimators": 200,
+    "contamination": 0.02,
+    "random_state": 42
+  },
+  "note": "Configuración experimental de referencia; requiere validación continua antes de uso productivo."
+}

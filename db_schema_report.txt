@@ -1,0 +1,584 @@
+=== TABLAS ===
+- alarma
+- alertas
+- areas
+- auditoria
+- cache
+- cache_locks
+- cargos
+- equipo
+- equipo_sensor
+- evento
+- failed_jobs
+- incidentes
+- ingresos
+- job_batches
+- jobs
+- lectura_sensor
+- mantenimiento
+- migrations
+- model_has_permissions
+- model_has_roles
+- notificacion
+- password_reset_tokens
+- permissions
+- rol_sistema
+- role_has_permissions
+- roles
+- salud_trabajador
+- seguridad_cuenta
+- sensor_data
+- sensors
+- sessions
+- solicitud_equipo
+- tipo_sensor
+- token_autenticacion
+- tool_requests
+- trabajador_area
+- trabajadors
+- users
+- usuario
+
+=== DETALLE DE TABLAS ===
+
+### TABLE: alarma
+  - Id_Alarma: integer | null=NO | def=nextval('"alarma_Id_Alarma_seq"'::regclass)
+  - Tipo_Origen: character varying(255) | null=NO | def='sensor'::character varying
+  - Prioridad: character varying(255) | null=NO | def='media'::character varying
+  - Metodo_Disparo: character varying(100) | null=YES | def=NULL
+  - Estado: character varying(255) | null=NO | def='activa'::character varying
+  - Fecha: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Id_Evento: integer | null=YES | def=NULL
+  - Id_Salud: integer | null=YES | def=NULL
+  - Id_Sensor: integer | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Alarma
+  > INDEX: alarma_pkey
+
+### TABLE: alertas
+  - id: bigint | null=NO | def=nextval('alertas_id_seq'::regclass)
+  - tipo: character varying(50) | null=NO | def=NULL
+  - nivel: character varying(20) | null=NO | def=NULL
+  - mensaje: character varying(500) | null=NO | def=NULL
+  - origen: character varying(100) | null=NO | def=NULL
+  - area: character varying(100) | null=YES | def=NULL
+  - leida: boolean | null=NO | def=false
+  - fecha_alerta: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: id
+  > INDEX: alertas_pkey
+  > INDEX: alertas_leida_index
+  > INDEX: alertas_fecha_alerta_index
+  > INDEX: alertas_tipo_index
+
+### TABLE: areas
+  - id: bigint | null=NO | def=nextval('areas_id_seq'::regclass)
+  - nombre: character varying(150) | null=NO | def=NULL
+  - nivel: character varying(255) | null=YES | def=NULL
+  - activo: boolean | null=NO | def=true
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  - estado: character varying(255) | null=NO | def='activa'::character varying
+  > filas: 1
+  > PK: id
+  > INDEX: areas_pkey
+  > INDEX: areas_nombre_unique
+
+### TABLE: auditoria
+  - Id_Auditoria: integer | null=NO | def=nextval('"auditoria_Id_Auditoria_seq"'::regclass)
+  - Id_Usuario: bigint | null=YES | def=NULL
+  - Accion: character varying(100) | null=NO | def=NULL
+  - Tabla_Afectada: character varying(50) | null=NO | def=NULL
+  - Id_Registro: integer | null=YES | def=NULL
+  - Detalle: text | null=YES | def=NULL
+  - IP_Origen: character varying(45) | null=YES | def=NULL
+  - Fecha: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 7
+  > PK: Id_Auditoria
+  > FK: Id_Usuario -> users.id
+  > INDEX: auditoria_pkey
+
+### TABLE: cache
+  - key: character varying(255) | null=NO | def=NULL
+  - value: text | null=NO | def=NULL
+  - expiration: integer | null=NO | def=NULL
+  > filas: 0
+  > PK: key
+  > INDEX: cache_pkey
+
+### TABLE: cache_locks
+  - key: character varying(255) | null=NO | def=NULL
+  - owner: character varying(255) | null=NO | def=NULL
+  - expiration: integer | null=NO | def=NULL
+  > filas: 0
+  > PK: key
+  > INDEX: cache_locks_pkey
+
+### TABLE: cargos
+  - id: bigint | null=NO | def=nextval('cargos_id_seq'::regclass)
+  - nombre: character varying(150) | null=NO | def=NULL
+  - descripcion: text | null=YES | def=NULL
+  - tipo: character varying(255) | null=NO | def='mina'::character varying
+  - activo: boolean | null=NO | def=true
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 1
+  > PK: id
+  > INDEX: cargos_pkey
+  > INDEX: cargos_nombre_unique
+
+### TABLE: equipo
+  - Id_Equipo: integer | null=NO | def=nextval('"equipo_Id_Equipo_seq"'::regclass)
+  - Nombre: character varying(100) | null=NO | def=NULL
+  - Tipo: character varying(50) | null=YES | def=NULL
+  - Ubicacion: character varying(50) | null=YES | def=NULL
+  - Estado: character varying(255) | null=NO | def='operativo'::character varying
+  - Fecha_Creacion: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Equipo
+  > INDEX: equipo_pkey
+
+### TABLE: equipo_sensor
+  - Id_Equipo: integer | null=NO | def=NULL
+  - Id_Sensor: integer | null=NO | def=NULL
+  - Fecha_Asignacion: date | null=NO | def=NULL
+  - Fecha_Fin: date | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Equipo,Id_Sensor
+  > INDEX: equipo_sensor_pkey
+
+### TABLE: evento
+  - Id_Evento: integer | null=NO | def=nextval('"evento_Id_Evento_seq"'::regclass)
+  - Tipo_Evento: character varying(50) | null=NO | def=NULL
+  - Nivel_Critico: character varying(255) | null=NO | def='info'::character varying
+  - Fecha_Hora: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Descripcion_Ad: text | null=YES | def=NULL
+  - Id_Area: integer | null=YES | def=NULL
+  - Id_Salud: integer | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Evento
+  > INDEX: evento_pkey
+
+### TABLE: failed_jobs
+  - id: bigint | null=NO | def=nextval('failed_jobs_id_seq'::regclass)
+  - uuid: character varying(255) | null=NO | def=NULL
+  - connection: text | null=NO | def=NULL
+  - queue: text | null=NO | def=NULL
+  - payload: text | null=NO | def=NULL
+  - exception: text | null=NO | def=NULL
+  - failed_at: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  > filas: 0
+  > PK: id
+  > INDEX: failed_jobs_pkey
+  > INDEX: failed_jobs_uuid_unique
+
+### TABLE: incidentes
+  - id: bigint | null=NO | def=nextval('incidentes_id_seq'::regclass)
+  - trabajador_id: bigint | null=YES | def=NULL
+  - area_id: bigint | null=YES | def=NULL
+  - descripcion: text | null=NO | def=NULL
+  - gravedad: character varying(255) | null=NO | def='baja'::character varying
+  - estado: character varying(20) | null=NO | def='pendiente'::character varying
+  - cerrado_por: bigint | null=YES | def=NULL
+  - cerrado_en: timestamp without time zone | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  - id_usuario: integer | null=YES | def=NULL
+  - ap_paterno: character varying(50) | null=YES | def=NULL
+  - fecha_reporte: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: id
+  > FK: trabajador_id -> trabajadors.id
+  > FK: area_id -> areas.id
+  > FK: cerrado_por -> users.id
+  > INDEX: incidentes_pkey
+
+### TABLE: ingresos
+  - id: bigint | null=NO | def=nextval('ingresos_id_seq'::regclass)
+  - trabajador_id: bigint | null=NO | def=NULL
+  - area_id: bigint | null=YES | def=NULL
+  - observacion: character varying(255) | null=YES | def=NULL
+  - tipo: character varying(255) | null=NO | def='ingreso'::character varying
+  - registrado_en: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: id
+  > FK: trabajador_id -> trabajadors.id
+  > FK: area_id -> areas.id
+  > INDEX: ingresos_pkey
+
+### TABLE: job_batches
+  - id: character varying(255) | null=NO | def=NULL
+  - name: character varying(255) | null=NO | def=NULL
+  - total_jobs: integer | null=NO | def=NULL
+  - pending_jobs: integer | null=NO | def=NULL
+  - failed_jobs: integer | null=NO | def=NULL
+  - failed_job_ids: text | null=NO | def=NULL
+  - options: text | null=YES | def=NULL
+  - cancelled_at: integer | null=YES | def=NULL
+  - created_at: integer | null=NO | def=NULL
+  - finished_at: integer | null=YES | def=NULL
+  > filas: 0
+  > PK: id
+  > INDEX: job_batches_pkey
+
+### TABLE: jobs
+  - id: bigint | null=NO | def=nextval('jobs_id_seq'::regclass)
+  - queue: character varying(255) | null=NO | def=NULL
+  - payload: text | null=NO | def=NULL
+  - attempts: smallint | null=NO | def=NULL
+  - reserved_at: integer | null=YES | def=NULL
+  - available_at: integer | null=NO | def=NULL
+  - created_at: integer | null=NO | def=NULL
+  > filas: 0
+  > PK: id
+  > INDEX: jobs_pkey
+  > INDEX: jobs_queue_index
+
+### TABLE: lectura_sensor
+  - Id_Lectura: integer | null=NO | def=nextval('"lectura_sensor_Id_Lectura_seq"'::regclass)
+  - Valor: numeric | null=NO | def=NULL
+  - Unidad: character varying(20) | null=YES | def=NULL
+  - Fecha_Hora: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Id_Sensor: integer | null=NO | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Lectura
+  > INDEX: lectura_sensor_pkey
+  > INDEX: idx_lectura_sensor_fecha
+
+### TABLE: mantenimiento
+  - Id_Mantenimiento: integer | null=NO | def=nextval('"mantenimiento_Id_Mantenimiento_seq"'::regclass)
+  - Tipo_Mantenimiento: character varying(255) | null=NO | def=NULL
+  - Fecha: timestamp without time zone | null=NO | def=NULL
+  - Resultado: text | null=YES | def=NULL
+  - Descripcion: text | null=YES | def=NULL
+  - Fecha_Creacion: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Id_Equipo: integer | null=NO | def=NULL
+  - Id_Trabajador: integer | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Mantenimiento
+  > INDEX: mantenimiento_pkey
+
+### TABLE: migrations
+  - id: integer | null=NO | def=nextval('migrations_id_seq'::regclass)
+  - migration: character varying(255) | null=NO | def=NULL
+  - batch: integer | null=NO | def=NULL
+  > filas: 41
+  > PK: id
+  > INDEX: migrations_pkey
+
+### TABLE: model_has_permissions
+  - permission_id: bigint | null=NO | def=NULL
+  - model_type: character varying(255) | null=NO | def=NULL
+  - model_id: bigint | null=NO | def=NULL
+  > filas: 0
+  > PK: permission_id,model_type,model_id
+  > FK: permission_id -> permissions.id
+  > INDEX: model_has_permissions_model_id_model_type_index
+  > INDEX: model_has_permissions_pkey
+
+### TABLE: model_has_roles
+  - role_id: bigint | null=NO | def=NULL
+  - model_type: character varying(255) | null=NO | def=NULL
+  - model_id: bigint | null=NO | def=NULL
+  > filas: 5
+  > PK: role_id,model_type,model_id
+  > FK: role_id -> roles.id
+  > INDEX: model_has_roles_model_id_model_type_index
+  > INDEX: model_has_roles_pkey
+
+### TABLE: notificacion
+  - Id_Notificacion: integer | null=NO | def=nextval('"notificacion_Id_Notificacion_seq"'::regclass)
+  - Id_Usuario: integer | null=NO | def=NULL
+  - Id_Alarma: integer | null=YES | def=NULL
+  - Mensaje: text | null=NO | def=NULL
+  - Leida: boolean | null=NO | def=false
+  - Fecha_Envio: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Fecha_Lectura: timestamp without time zone | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Notificacion
+  > FK: Id_Usuario -> usuario.Id_Usuario
+  > FK: Id_Alarma -> alarma.Id_Alarma
+  > INDEX: notificacion_pkey
+
+### TABLE: password_reset_tokens
+  - email: character varying(255) | null=NO | def=NULL
+  - token: character varying(255) | null=NO | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: email
+  > INDEX: password_reset_tokens_pkey
+
+### TABLE: permissions
+  - id: bigint | null=NO | def=nextval('permissions_id_seq'::regclass)
+  - name: character varying(255) | null=NO | def=NULL
+  - guard_name: character varying(255) | null=NO | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 20
+  > PK: id
+  > INDEX: permissions_pkey
+  > INDEX: permissions_name_guard_name_unique
+
+### TABLE: rol_sistema
+  - Id_Rol: integer | null=NO | def=nextval('"rol_sistema_Id_Rol_seq"'::regclass)
+  - Nombre_Rol: character varying(50) | null=NO | def=NULL
+  - Descripcion: text | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Rol
+  > INDEX: rol_sistema_pkey
+  > INDEX: rol_sistema_nombre_rol_unique
+
+### TABLE: role_has_permissions
+  - permission_id: bigint | null=NO | def=NULL
+  - role_id: bigint | null=NO | def=NULL
+  > filas: 45
+  > PK: permission_id,role_id
+  > FK: permission_id -> permissions.id
+  > FK: role_id -> roles.id
+  > INDEX: role_has_permissions_pkey
+
+### TABLE: roles
+  - id: bigint | null=NO | def=nextval('roles_id_seq'::regclass)
+  - name: character varying(255) | null=NO | def=NULL
+  - guard_name: character varying(255) | null=NO | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 4
+  > PK: id
+  > INDEX: roles_pkey
+  > INDEX: roles_name_guard_name_unique
+
+### TABLE: salud_trabajador
+  - Id_Salud: integer | null=NO | def=nextval('"salud_trabajador_Id_Salud_seq"'::regclass)
+  - Nivel_Critico: character varying(50) | null=YES | def=NULL
+  - Pulso: integer | null=YES | def=NULL
+  - Fecha_Fisico: timestamp without time zone | null=YES | def=NULL
+  - Estado: character varying(255) | null=NO | def='normal'::character varying
+  - Id_Trabajador: integer | null=NO | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Salud
+  > INDEX: salud_trabajador_pkey
+
+### TABLE: seguridad_cuenta
+  - Id_Seguridad: integer | null=NO | def=nextval('"seguridad_cuenta_Id_Seguridad_seq"'::regclass)
+  - Id_Usuario: integer | null=NO | def=NULL
+  - Intentos_Fallidos: integer | null=NO | def=0
+  - Bloqueado_Hasta: timestamp without time zone | null=YES | def=NULL
+  - Ultima_IP: character varying(45) | null=YES | def=NULL
+  - Ultima_Sesion: timestamp without time zone | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Seguridad
+  > FK: Id_Usuario -> usuario.Id_Usuario
+  > INDEX: seguridad_cuenta_pkey
+  > INDEX: seguridad_cuenta_id_usuario_unique
+
+### TABLE: sensor_data
+  - id: bigint | null=NO | def=nextval('sensor_data_id_seq'::regclass)
+  - device_id: character varying(255) | null=YES | def=NULL
+  - tipo: character varying(255) | null=YES | def=NULL
+  - payload: json | null=YES | def=NULL
+  - recibido_en: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: id
+  > INDEX: sensor_data_pkey
+
+### TABLE: sensors
+  - id: bigint | null=NO | def=nextval('sensors_id_seq'::regclass)
+  - device_id: character varying(255) | null=NO | def=NULL
+  - nombre: character varying(255) | null=YES | def=NULL
+  - area_id: bigint | null=YES | def=NULL
+  - activo: boolean | null=NO | def=true
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  - separacion_m: numeric | null=YES | def=NULL
+  - fecha_instalacion: date | null=YES | def=NULL
+  - id_tipo_sensor: integer | null=YES | def=NULL
+  - id_area: integer | null=YES | def=NULL
+  - estado: character varying(20) | null=NO | def='activo'::character varying
+  > filas: 0
+  > PK: id
+  > FK: area_id -> areas.id
+  > INDEX: sensors_pkey
+  > INDEX: sensors_device_id_unique
+
+### TABLE: sessions
+  - id: character varying(255) | null=NO | def=NULL
+  - user_id: bigint | null=YES | def=NULL
+  - ip_address: character varying(45) | null=YES | def=NULL
+  - user_agent: text | null=YES | def=NULL
+  - payload: text | null=NO | def=NULL
+  - last_activity: integer | null=NO | def=NULL
+  > filas: 0
+  > PK: id
+  > INDEX: sessions_pkey
+  > INDEX: sessions_user_id_index
+  > INDEX: sessions_last_activity_index
+
+### TABLE: solicitud_equipo
+  - Id_Solicitud: integer | null=NO | def=nextval('"solicitud_equipo_Id_Solicitud_seq"'::regclass)
+  - Descripcion: text | null=NO | def=NULL
+  - Estado: character varying(255) | null=NO | def='pendiente'::character varying
+  - Fecha_Solicitud: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Id_Trabajador: integer | null=NO | def=NULL
+  - Id_Area: integer | null=NO | def=NULL
+  - Aprobado_Por: integer | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Solicitud
+  > INDEX: solicitud_equipo_pkey
+
+### TABLE: tipo_sensor
+  - Id_Tipo_Sensor: integer | null=NO | def=nextval('"tipo_sensor_Id_Tipo_Sensor_seq"'::regclass)
+  - Nombre_Tipo: character varying(50) | null=NO | def=NULL
+  - Unidad: character varying(20) | null=NO | def=NULL
+  - Descripcion: text | null=YES | def=NULL
+  - Umbral_Minimo: double precision | null=YES | def=NULL
+  - Umbral_Maximo: double precision | null=YES | def=NULL
+  - Fecha_Creacion: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Fecha_Actualizacion: timestamp without time zone | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Tipo_Sensor
+  > INDEX: tipo_sensor_pkey
+  > INDEX: tipo_sensor_nombre_tipo_unique
+
+### TABLE: token_autenticacion
+  - Id_Token: integer | null=NO | def=nextval('"token_autenticacion_Id_Token_seq"'::regclass)
+  - Token_Hash: character varying(255) | null=NO | def=NULL
+  - Tipo: character varying(255) | null=NO | def='jwt'::character varying
+  - Creado_En: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Fecha_Inicio_Sesion: timestamp without time zone | null=YES | def=NULL
+  - Expiracion: timestamp without time zone | null=NO | def=NULL
+  - Estado: character varying(255) | null=NO | def='activo'::character varying
+  - Id_Usuario: integer | null=NO | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Token
+  > FK: Id_Usuario -> usuario.Id_Usuario
+  > INDEX: token_autenticacion_pkey
+
+### TABLE: tool_requests
+  - id: bigint | null=NO | def=nextval('tool_requests_id_seq'::regclass)
+  - user_id: bigint | null=NO | def=NULL
+  - area_id: bigint | null=YES | def=NULL
+  - herramienta: character varying(255) | null=NO | def=NULL
+  - observacion: text | null=YES | def=NULL
+  - estado: character varying(255) | null=NO | def='pendiente'::character varying
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  - trabajador_id: bigint | null=YES | def=NULL
+  - cantidad: integer | null=NO | def=1
+  > filas: 0
+  > PK: id
+  > FK: user_id -> users.id
+  > FK: area_id -> areas.id
+  > FK: trabajador_id -> trabajadors.id
+  > INDEX: tool_requests_pkey
+
+### TABLE: trabajador_area
+  - Id_Trabajador: integer | null=NO | def=NULL
+  - Id_Area: integer | null=NO | def=NULL
+  - Fecha_Asignacion: date | null=NO | def=NULL
+  - Fecha_Fin: date | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Trabajador,Id_Area,Fecha_Asignacion
+  > INDEX: trabajador_area_pkey
+
+### TABLE: trabajadors
+  - id: bigint | null=NO | def=nextval('trabajadors_id_seq'::regclass)
+  - nombre: character varying(255) | null=NO | def=NULL
+  - ap_paterno: character varying(255) | null=YES | def=NULL
+  - ap_materno: character varying(255) | null=YES | def=NULL
+  - ci: character varying(20) | null=NO | def=NULL
+  - email: character varying(255) | null=NO | def=NULL
+  - foto: character varying(255) | null=YES | def=NULL
+  - celular: character varying(255) | null=YES | def=NULL
+  - fecha_nacimiento: date | null=YES | def=NULL
+  - cargo_id: bigint | null=YES | def=NULL
+  - area_id: bigint | null=YES | def=NULL
+  - user_id: bigint | null=YES | def=NULL
+  - activo: boolean | null=NO | def=true
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  - turno: character varying(255) | null=NO | def='mañana'::character varying
+  - pin: character varying(20) | null=YES | def=NULL
+  - foto_perfil: character varying(255) | null=YES | def=NULL
+  - n_ficha: integer | null=YES | def=NULL
+  - fecha_ingreso: date | null=YES | def=NULL
+  > filas: 1
+  > PK: id
+  > FK: cargo_id -> cargos.id
+  > FK: area_id -> areas.id
+  > FK: user_id -> users.id
+  > INDEX: trabajadors_pkey
+  > INDEX: trabajadors_ci_unique
+  > INDEX: trabajadors_email_unique
+  > INDEX: trabajadors_user_id_unique
+  > INDEX: trabajadors_pin_unique
+  > INDEX: trabajadors_n_ficha_unique
+
+### TABLE: users
+  - id: bigint | null=NO | def=nextval('users_id_seq'::regclass)
+  - name: character varying(255) | null=NO | def=NULL
+  - email: character varying(255) | null=NO | def=NULL
+  - email_verified_at: timestamp without time zone | null=YES | def=NULL
+  - password: character varying(255) | null=NO | def=NULL
+  - remember_token: character varying(100) | null=YES | def=NULL
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 5
+  > PK: id
+  > INDEX: users_pkey
+  > INDEX: users_email_unique
+
+### TABLE: usuario
+  - Id_Usuario: integer | null=NO | def=nextval('"usuario_Id_Usuario_seq"'::regclass)
+  - Id_Rol: integer | null=NO | def=NULL
+  - Nombre_Usuario: character varying(50) | null=NO | def=NULL
+  - Email: character varying(100) | null=NO | def=NULL
+  - Contrasena_Hash: character varying(255) | null=NO | def=NULL
+  - Primer_Login: boolean | null=NO | def=true
+  - Inicio_Ses_URL: character varying(255) | null=YES | def=NULL
+  - Fecha_Creacion: timestamp without time zone | null=NO | def=CURRENT_TIMESTAMP
+  - Estado: character varying(255) | null=NO | def='activo'::character varying
+  - created_at: timestamp without time zone | null=YES | def=NULL
+  - updated_at: timestamp without time zone | null=YES | def=NULL
+  > filas: 0
+  > PK: Id_Usuario
+  > FK: Id_Rol -> rol_sistema.Id_Rol
+  > INDEX: usuario_pkey
+  > INDEX: usuario_nombre_usuario_unique
+  > INDEX: usuario_email_unique

@@ -1,0 +1,166 @@
+/* Sistema de Diseño Mina Porco - Tokens CSS */
+:root {
+  /* Tema Oscuro por defecto */
+  --bg: #0B1220;
+  --bg-2: #121B2E;
+  --card: #121B2E;
+  --border: #1F2A44;
+  --text: #E6EDF7;
+  --text-secondary: #8FA1BF;
+  --text-muted: #8FA1BF;
+
+  /* Marca */
+  --vino: #651D3A;
+  --vino-2: #8A2552;
+  --vino-deep: #1F0A16;
+  --vino-deep-2: #2A0F1D;
+  --carmesi: #C4305A;
+  --azul: #1E3A8A;
+  --azul-bright: #3B82F6;
+  --cian: #22D3EE;
+  --dorado: #E8A92A;
+
+  /* Estados */
+  --verde: #22C55E;
+  --amarillo: #F59E0B;
+  --rojo: #EF4444;
+
+  /* Gradientes */
+  --grad-marca: linear-gradient(135deg, var(--vino) 0%, var(--vino-2) 50%, var(--azul) 100%);
+  --grad-vino-azul: linear-gradient(180deg, var(--vino-deep) 0%, var(--azul) 100%);
+  --grad-vino-azul-horizontal: linear-gradient(90deg, var(--vino-deep) 0%, var(--azul) 100%);
+
+  /* Sombras */
+  --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --shadow-glow-carmesi: 0 10px 40px rgba(196, 48, 90, 0.4);
+  --shadow-glow-azul: 0 10px 40px rgba(59, 130, 246, 0.3);
+
+  /* Tipografía */
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Transiciones */
+  --transition: all 0.3s ease;
+}
+
+/* Tema Claro */
+[data-theme="light"],
+body.light-edition {
+  --bg: #F5F7FB;
+  --bg-2: #FFFFFF;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #0B1220;
+  --text-secondary: #52607A;
+  --text-muted: #52607A;
+
+  --shadow-soft: 0 10px 40px rgba(15, 23, 42, 0.08);
+  --shadow-glow-carmesi: 0 10px 40px rgba(196, 48, 90, 0.25);
+  --shadow-glow-azul: 0 10px 40px rgba(59, 130, 246, 0.2);
+}
+
+/* Aplicación base */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: var(--transition);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p, span, div, label {
+  color: var(--text);
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Foco visible */
+:focus-visible {
+  outline: 2px solid var(--cian);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Respeta prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Utilidades de marca */
+.border-gradient-vino-azul {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.border-gradient-vino-azul::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: var(--grad-marca);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------
+   Tokens añadidos para el rediseño vino + azul (solo variables).
+   --------------------------------------------------------------- */
+:root {
+  --blanco: #FFFFFF;
+  --grad-azul-vino: linear-gradient(180deg, var(--azul) 0%, var(--vino-deep) 100%);
+  --grad-fondo-continuo: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--vino-deep) 70%, var(--bg)) 55%, var(--vino-deep-2) 100%);
+  --on-marca-secundario: color-mix(in srgb, var(--blanco) 82%, transparent);
+  /* Estados: texto legible según el tema (solo sensores, alertas, incidentes, validaciones) */
+  --estado-ok: var(--verde);
+  --estado-aviso: var(--amarillo);
+  --estado-error: #F87171;
+  --estado-info: var(--cian);
+}
+[data-theme="light"],
+body.light-edition {
+  --grad-fondo-continuo: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--vino) 8%, var(--bg)) 55%, color-mix(in srgb, var(--azul) 10%, var(--bg)) 100%);
+  --estado-ok: #15803D;
+  --estado-aviso: #A16207;
+  --estado-error: #B91C1C;
+  --estado-info: #0E7490;
+}

@@ -1,0 +1,223 @@
+=== CONTENIDO DE TABLAS CON DATOS ===
+
+### areas (1 filas)
+{"id":1,"nombre":"Cuadro Central","nivel":"-60","activo":true,"created_at":"2026-10-23 21:28:42","updated_at":"2026-10-23 21:28:42","estado":"activa"}
+
+### cargos (1 filas)
+{"id":1,"nombre":"Super Intendente Mina","descripcion":"Es","tipo":"mina","activo":true,"created_at":"2026-10-23 21:29:15","updated_at":"2026-10-23 21:29:15"}
+
+### trabajadors (1 filas)
+{"id":1,"nombre":"Maide Milenka","ap_paterno":"Aviza","ap_materno":"Veliz","ci":"8360821","email":"avizamile@gmail.com","foto":null,"celular":"63213336","fecha_nacimiento":"2004-05-09","cargo_id":1,"area_id":1,"user_id":5,"activo":true,"created_at":"2026-10-23 21:30:42","updated_at":"2026-10-23 21:30:43","turno":"mañana","pin":"123456...[oculto]","foto_perfil":"trabajadores/fotos/Q9ACR7kw2OiAEv69E2xuoi9CsVfsLkRYm7WptA4I.jpg","n_ficha":null,"fecha_ingreso":null}
+
+### users (5 filas)
+{"id":1,"name":"Administrador Principal","email":"admin@minaporco.com","email_verified_at":"2026-10-23 17:55:11","password":"$2y$12$ySKEQ...[oculto]","remember_token":null,"created_at":"2026-10-16 20:26:49","updated_at":"2026-10-23 17:55:12"}
+{"id":2,"name":"Administrador Área","email":"adminarea@minaporco.com","email_verified_at":"2026-10-23 17:55:13","password":"$2y$12$JKefB...[oculto]","remember_token":null,"created_at":"2026-10-16 20:26:49","updated_at":"2026-10-23 17:55:13"}
+{"id":3,"name":"Técnico Prueba","email":"tecnico@minaporco.com","email_verified_at":"2026-10-23 17:55:13","password":"$2y$12$LFdvs...[oculto]","remember_token":null,"created_at":"2026-10-16 20:26:50","updated_at":"2026-10-23 17:55:13"}
+{"id":4,"name":"Trabajador Prueba","email":"trabajador@minaporco.com","email_verified_at":"2026-10-23 17:55:13","password":"$2y$12$bq4EW...[oculto]","remember_token":null,"created_at":"2026-10-16 20:26:50","updated_at":"2026-10-23 17:55:13"}
+{"id":5,"name":"Maide Milenka Aviza Veliz","email":"avizamile@gmail.com","email_verified_at":null,"password":"$2y$12$56wbM...[oculto]","remember_token":null,"created_at":"2026-10-23 21:30:43","updated_at":"2026-10-23 21:30:43"}
+
+### roles (4 filas)
+{"id":1,"name":"administrador-principal","guard_name":"web","created_at":"2026-10-16 20:26:49","updated_at":"2026-10-16 20:26:49"}
+{"id":2,"name":"administrador-area","guard_name":"web","created_at":"2026-10-16 20:26:49","updated_at":"2026-10-16 20:26:49"}
+{"id":3,"name":"tecnico","guard_name":"web","created_at":"2026-10-16 20:26:49","updated_at":"2026-10-16 20:26:49"}
+{"id":4,"name":"trabajador","guard_name":"web","created_at":"2026-10-16 20:26:49","updated_at":"2026-10-16 20:26:49"}
+
+### permissions (20 filas)
+{"id":1,"name":"ver-dashboard","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":2,"name":"ver-sensores","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":3,"name":"gestionar-sensores","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":4,"name":"ver-firebase","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":5,"name":"gestionar-firebase","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":6,"name":"ver-estadisticas","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":7,"name":"ver-reportes","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":8,"name":"gestionar-areas","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":9,"name":"gestionar-cargos","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":10,"name":"ver-trabajadores","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":11,"name":"crear-trabajadores","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":12,"name":"editar-trabajadores","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":13,"name":"eliminar-trabajadores","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":14,"name":"gestionar-incidentes","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":15,"name":"gestionar-alertas","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":16,"name":"control-grupal","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":17,"name":"gestionar-solicitudes-herramientas","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":18,"name":"ver-business-flow","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":19,"name":"gestionar-usuarios","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+{"id":20,"name":"gestionar-permisos","guard_name":"web","created_at":"2026-10-23 17:56:20","updated_at":"2026-10-23 17:56:20"}
+
+### role_has_permissions (45 filas)
+{"permission_id":1,"role_id":1}
+{"permission_id":2,"role_id":1}
+{"permission_id":3,"role_id":1}
+{"permission_id":4,"role_id":1}
+{"permission_id":5,"role_id":1}
+{"permission_id":6,"role_id":1}
+{"permission_id":7,"role_id":1}
+{"permission_id":8,"role_id":1}
+{"permission_id":9,"role_id":1}
+{"permission_id":10,"role_id":1}
+{"permission_id":11,"role_id":1}
+{"permission_id":12,"role_id":1}
+{"permission_id":13,"role_id":1}
+{"permission_id":14,"role_id":1}
+{"permission_id":15,"role_id":1}
+{"permission_id":16,"role_id":1}
+{"permission_id":17,"role_id":1}
+{"permission_id":18,"role_id":1}
+{"permission_id":19,"role_id":1}
+{"permission_id":20,"role_id":1}
+{"permission_id":1,"role_id":2}
+{"permission_id":2,"role_id":2}
+{"permission_id":3,"role_id":2}
+{"permission_id":4,"role_id":2}
+{"permission_id":5,"role_id":2}
+{"permission_id":6,"role_id":2}
+{"permission_id":7,"role_id":2}
+{"permission_id":8,"role_id":2}
+{"permission_id":9,"role_id":2}
+{"permission_id":10,"role_id":2}
+{"permission_id":11,"role_id":2}
+{"permission_id":12,"role_id":2}
+{"permission_id":14,"role_id":2}
+{"permission_id":15,"role_id":2}
+{"permission_id":16,"role_id":2}
+{"permission_id":18,"role_id":2}
+{"permission_id":1,"role_id":3}
+{"permission_id":2,"role_id":3}
+{"permission_id":3,"role_id":3}
+{"permission_id":7,"role_id":3}
+{"permission_id":14,"role_id":3}
+{"permission_id":15,"role_id":3}
+{"permission_id":18,"role_id":3}
+{"permission_id":1,"role_id":4}
+{"permission_id":18,"role_id":4}
+
+### model_has_roles (5 filas)
+{"role_id":1,"model_type":"App\\Models\\User","model_id":1}
+{"role_id":2,"model_type":"App\\Models\\User","model_id":2}
+{"role_id":3,"model_type":"App\\Models\\User","model_id":3}
+{"role_id":4,"model_type":"App\\Models\\User","model_id":4}
+{"role_id":2,"model_type":"App\\Models\\User","model_id":5}
+
+### auditoria (7 filas)
+{"Id_Auditoria":1,"Id_Usuario":1,"Accion":"INICIO_SESION","Tabla_Afectada":"users","Id_Registro":1,"Detalle":"Inicio de sesión","IP_Origen":"127.0.0.1","Fecha":"2026-10-23 17:58:42","created_at":"2026-10-23 17:58:42","updated_at":"2026-10-23 17:58:42"}
+{"Id_Auditoria":2,"Id_Usuario":null,"Accion":"CIERRE_SESION","Tabla_Afectada":"users","Id_Registro":1,"Detalle":"Cierre de sesión","IP_Origen":"127.0.0.1","Fecha":"2026-10-23 18:56:40","created_at":"2026-10-23 18:56:40","updated_at":"2026-10-23 18:56:40"}
+{"Id_Auditoria":3,"Id_Usuario":1,"Accion":"INICIO_SESION","Tabla_Afectada":"users","Id_Registro":1,"Detalle":"Inicio de sesión","IP_Origen":"127.0.0.1","Fecha":"2026-10-23 19:01:45","created_at":"2026-10-23 19:01:45","updated_at":"2026-10-23 19:01:45"}
+{"Id_Auditoria":4,"Id_Usuario":1,"Accion":"INICIO_SESION","Tabla_Afectada":"users","Id_Registro":1,"Detalle":"Inicio de sesión","IP_Origen":"127.0.0.1","Fecha":"2026-10-23 20:19:17","created_at":"2026-10-23 20:19:17","updated_at":"2026-10-23 20:19:17"}
+{"Id_Auditoria":5,"Id_Usuario":null,"Accion":"CIERRE_SESION","Tabla_Afectada":"users","Id_Registro":1,"Detalle":"Cierre de sesión","IP_Origen":"127.0.0.1","Fecha":"2026-10-23 20:45:23","created_at":"2026-10-23 20:45:23","updated_at":"2026-10-23 20:45:23"}
+{"Id_Auditoria":6,"Id_Usuario":null,"Accion":"CIERRE_SESION","Tabla_Afectada":"users","Id_Registro":1,"Detalle":"Cierre de sesión","IP_Origen":"127.0.0.1","Fecha":"2026-10-23 21:03:30","created_at":"2026-10-23 21:03:30","updated_at":"2026-10-23 21:03:30"}
+{"Id_Auditoria":7,"Id_Usuario":1,"Accion":"INICIO_SESION","Tabla_Afectada":"users","Id_Registro":1,"Detalle":"Inicio de sesión","IP_Origen":"127.0.0.1","Fecha":"2026-10-23 21:15:31","created_at":"2026-10-23 21:15:31","updated_at":"2026-10-23 21:15:31"}
+
+### migrations (41 filas)
+{"id":1,"migration":"0001_01_01_000000_create_users_table","batch":1}
+{"id":2,"migration":"0001_01_01_000001_create_cache_table","batch":1}
+{"id":3,"migration":"0001_01_01_000002_create_jobs_table","batch":1}
+{"id":4,"migration":"2025_11_18_155138_create_permission_tables","batch":1}
+{"id":5,"migration":"2025_11_18_173245_create_cargos_table","batch":1}
+{"id":6,"migration":"2025_11_18_173511_create_areas_table","batch":1}
+{"id":7,"migration":"2025_11_18_173530_create_trabajadors_table","batch":1}
+{"id":8,"migration":"2025_11_25_000001_create_ingresos_table","batch":1}
+{"id":9,"migration":"2025_11_25_000002_create_incidentes_table","batch":1}
+{"id":10,"migration":"2025_11_25_000003_create_sensor_data_table","batch":1}
+{"id":11,"migration":"2025_11_25_000004_create_sensors_table","batch":1}
+{"id":12,"migration":"2025_11_25_000005_create_tool_requests_table","batch":1}
+{"id":13,"migration":"2025_11_27_171638_add_turno_to_trabajadors_table","batch":1}
+{"id":14,"migration":"2025_12_04_084853_add_trabajador_id_to_tool_requests_table","batch":1}
+{"id":15,"migration":"2025_12_04_150325_rename_subnivel_to_observacion_in_ingresos_table","batch":1}
+{"id":16,"migration":"2025_12_09_000600_add_spacing_to_sensors_table","batch":1}
+{"id":17,"migration":"2025_12_10_000001_create_rol_sistema_table","batch":1}
+{"id":18,"migration":"2025_12_10_000004_create_usuario_table","batch":1}
+{"id":19,"migration":"2025_12_10_000005_create_seguridad_cuenta_table","batch":1}
+{"id":20,"migration":"2025_12_10_000006_create_token_autenticacion_table","batch":1}
+{"id":21,"migration":"2025_12_10_000008_create_trabajador_area_table","batch":1}
+{"id":22,"migration":"2025_12_10_000009_create_tipo_sensor_table","batch":1}
+{"id":23,"migration":"2025_12_10_000011_create_equipo_table","batch":1}
+{"id":24,"migration":"2025_12_10_000012_create_equipo_sensor_table","batch":1}
+{"id":25,"migration":"2025_12_10_000013_create_lectura_sensor_table","batch":1}
+{"id":26,"migration":"2025_12_10_000014_create_salud_trabajador_table","batch":1}
+{"id":27,"migration":"2025_12_10_000015_create_evento_table","batch":1}
+{"id":28,"migration":"2025_12_10_000016_create_alarma_table","batch":1}
+{"id":29,"migration":"2025_12_10_000019_create_notificacion_table","batch":1}
+{"id":30,"migration":"2025_12_10_000020_create_mantenimiento_table","batch":1}
+{"id":31,"migration":"2025_12_10_000021_create_solicitud_equipo_table","batch":1}
+{"id":32,"migration":"2025_12_10_000022_create_auditoria_table","batch":1}
+{"id":33,"migration":"2025_12_10_000100_add_missing_columns_to_trabajadors_table","batch":1}
+{"id":34,"migration":"2025_12_10_000200_add_missing_columns_to_sensors_table","batch":1}
+{"id":35,"migration":"2025_12_10_000300_add_missing_columns_to_incidentes_table","batch":1}
+{"id":36,"migration":"2025_12_10_000400_add_estado_to_areas_table","batch":1}
+{"id":37,"migration":"2026_05_29_000400_fix_incidentes_estado_type","batch":1}
+{"id":38,"migration":"2026_05_29_000500_add_estado_to_sensors_table","batch":1}
+{"id":39,"migration":"2026_05_29_000600_drop_incidentes_estado_check","batch":1}
+{"id":40,"migration":"2026_05_29_200000_fix_auditoria_fk","batch":1}
+{"id":41,"migration":"2026_06_05_200000_create_alertas_table","batch":1}
+
+=== ESTADISTICAS DE LLENADO (columnas con mas datos no nulos) ===
+role_has_permissions     permission_id          no_nulos=45   distintos=20   filas=45
+role_has_permissions     role_id                no_nulos=45   distintos=4    filas=45
+migrations               id                     no_nulos=41   distintos=41   filas=41
+migrations               migration              no_nulos=41   distintos=41   filas=41
+migrations               batch                  no_nulos=41   distintos=1    filas=41
+permissions              id                     no_nulos=20   distintos=20   filas=20
+permissions              name                   no_nulos=20   distintos=20   filas=20
+permissions              guard_name             no_nulos=20   distintos=1    filas=20
+permissions              created_at             no_nulos=20   distintos=1    filas=20
+permissions              updated_at             no_nulos=20   distintos=1    filas=20
+auditoria                Id_Auditoria           no_nulos=7    distintos=7    filas=7
+auditoria                Accion                 no_nulos=7    distintos=2    filas=7
+auditoria                Tabla_Afectada         no_nulos=7    distintos=1    filas=7
+auditoria                Id_Registro            no_nulos=7    distintos=1    filas=7
+auditoria                Detalle                no_nulos=7    distintos=2    filas=7
+auditoria                IP_Origen              no_nulos=7    distintos=1    filas=7
+auditoria                Fecha                  no_nulos=7    distintos=7    filas=7
+auditoria                created_at             no_nulos=7    distintos=7    filas=7
+auditoria                updated_at             no_nulos=7    distintos=7    filas=7
+model_has_roles          role_id                no_nulos=5    distintos=4    filas=5
+model_has_roles          model_type             no_nulos=5    distintos=1    filas=5
+model_has_roles          model_id               no_nulos=5    distintos=5    filas=5
+users                    id                     no_nulos=5    distintos=5    filas=5
+users                    name                   no_nulos=5    distintos=5    filas=5
+users                    email                  no_nulos=5    distintos=5    filas=5
+users                    password               no_nulos=5    distintos=5    filas=5
+users                    created_at             no_nulos=5    distintos=3    filas=5
+users                    updated_at             no_nulos=5    distintos=3    filas=5
+auditoria                Id_Usuario             no_nulos=4    distintos=1    filas=7
+roles                    id                     no_nulos=4    distintos=4    filas=4
+roles                    name                   no_nulos=4    distintos=4    filas=4
+roles                    guard_name             no_nulos=4    distintos=1    filas=4
+roles                    created_at             no_nulos=4    distintos=1    filas=4
+roles                    updated_at             no_nulos=4    distintos=1    filas=4
+users                    email_verified_at      no_nulos=4    distintos=2    filas=5
+areas                    id                     no_nulos=1    distintos=1    filas=1
+areas                    nombre                 no_nulos=1    distintos=1    filas=1
+areas                    nivel                  no_nulos=1    distintos=1    filas=1
+areas                    activo                 no_nulos=1    distintos=1    filas=1
+areas                    created_at             no_nulos=1    distintos=1    filas=1
+areas                    updated_at             no_nulos=1    distintos=1    filas=1
+areas                    estado                 no_nulos=1    distintos=1    filas=1
+cargos                   id                     no_nulos=1    distintos=1    filas=1
+cargos                   nombre                 no_nulos=1    distintos=1    filas=1
+cargos                   descripcion            no_nulos=1    distintos=1    filas=1
+cargos                   tipo                   no_nulos=1    distintos=1    filas=1
+cargos                   activo                 no_nulos=1    distintos=1    filas=1
+cargos                   created_at             no_nulos=1    distintos=1    filas=1
+cargos                   updated_at             no_nulos=1    distintos=1    filas=1
+trabajadors              id                     no_nulos=1    distintos=1    filas=1
+trabajadors              nombre                 no_nulos=1    distintos=1    filas=1
+trabajadors              ap_paterno             no_nulos=1    distintos=1    filas=1
+trabajadors              ap_materno             no_nulos=1    distintos=1    filas=1
+trabajadors              ci                     no_nulos=1    distintos=1    filas=1
+trabajadors              email                  no_nulos=1    distintos=1    filas=1
+trabajadors              celular                no_nulos=1    distintos=1    filas=1
+trabajadors              fecha_nacimiento       no_nulos=1    distintos=1    filas=1
+trabajadors              cargo_id               no_nulos=1    distintos=1    filas=1
+trabajadors              area_id                no_nulos=1    distintos=1    filas=1
+trabajadors              user_id                no_nulos=1    distintos=1    filas=1
+trabajadors              activo                 no_nulos=1    distintos=1    filas=1
+trabajadors              created_at             no_nulos=1    distintos=1    filas=1
+trabajadors              updated_at             no_nulos=1    distintos=1    filas=1
+trabajadors              turno                  no_nulos=1    distintos=1    filas=1
+trabajadors              pin                    no_nulos=1    distintos=1    filas=1
+trabajadors              foto_perfil            no_nulos=1    distintos=1    filas=1
+trabajadors              foto                   no_nulos=0    distintos=0    filas=1
+trabajadors              n_ficha                no_nulos=0    distintos=0    filas=1
+trabajadors              fecha_ingreso          no_nulos=0    distintos=0    filas=1
+users                    remember_token         no_nulos=0    distintos=0    filas=5

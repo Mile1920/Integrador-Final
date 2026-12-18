@@ -1,0 +1,367 @@
+{
+  "generated_at": "2026-11-21T00:05:19.860719+00:00",
+  "catalog": [
+    {
+      "key": "IsolationForest",
+      "name": "Isolation Forest (Principal)",
+      "family": "Detección No Supervisada de Anomalías",
+      "role": "Modelo principal de detección de observaciones atípicas mediante aislamiento recursivo en árboles aleatorios.",
+      "supports_probabilities": false,
+      "status": "ACTIVO_PRINCIPAL"
+    },
+    {
+      "key": "LocalOutlierFactor",
+      "name": "Local Outlier Factor (LOF)",
+      "family": "Detección de Anomalías por Densidad Local",
+      "role": "Modelo complementario no supervisado que identifica desviaciones locales de densidad frente a vecinos cercanos.",
+      "supports_probabilities": false,
+      "status": "ACTIVO_COMPLEMENTARIO"
+    },
+    {
+      "key": "RandomForest",
+      "name": "Random Forest Classifier",
+      "family": "Aprendizaje Supervisado / Ensamble Bagging",
+      "role": "Clasificación supervisada y estimación probabilística calibrada cuando existen etiquetas de referencia válidas.",
+      "supports_probabilities": true,
+      "status": "ACTIVO_CON_ETIQUETAS"
+    },
+    {
+      "key": "XGBoost_HistGB",
+      "name": "Gradient Boosting (XGBoost / HistGB)",
+      "family": "Aprendizaje Supervisado / Boosting de Gradiente",
+      "role": "Modelo de alto rendimiento por árboles potenciados por gradiente para contraste supervisado y ranking de riesgo.",
+      "supports_probabilities": true,
+      "status": "ACTIVO_CON_ETIQUETAS"
+    },
+    {
+      "key": "TemporalRiskIndex",
+      "name": "Analizador Temporal e Índice de Riesgo",
+      "family": "Análisis de Series Temporales + Umbrales Normativos",
+      "role": "Agrega tendencias por ventana temporal y calcula el Índice de Riesgo Operativo (0-100) sin inventar probabilidades.",
+      "supports_probabilities": false,
+      "status": "ACTIVO_TEMPORAL"
+    }
+  ],
+  "benchmarks_by_source": {
+    "kaggle_landslide_catalog": {
+      "source_type": "kaggle_landslide_catalog",
+      "evaluated_at": "2026-11-21T00:05:14.237666+00:00",
+      "rows_evaluated": 2500,
+      "features_used": [
+        "latitude",
+        "longitude",
+        "fatality_log1p",
+        "injury_log1p",
+        "gazeteer_distance_log1p",
+        "admin_population_log1p",
+        "size_ordinal",
+        "event_month",
+        "event_hour",
+        "is_mine_setting"
+      ],
+      "has_reference_labels": false,
+      "reference_label_description": null,
+      "models": [
+        {
+          "model_key": "IsolationForest",
+          "model_name": "Isolation Forest (Principal)",
+          "family": "No Supervisado (Aislamiento)",
+          "samples_evaluated": 2500,
+          "execution_time_ms": 440.38,
+          "normal_count": 2450,
+          "anomaly_count": 50,
+          "anomaly_rate": 0.02,
+          "score_min": -0.1386,
+          "score_median": 0.1594,
+          "score_max": 0.2277,
+          "supervised_metrics_available": false,
+          "supervised_note": "Modelo no supervisado; detecta valores extremos sin requerir etiquetas previas."
+        },
+        {
+          "model_key": "LocalOutlierFactor",
+          "model_name": "Local Outlier Factor (LOF)",
+          "family": "No Supervisado (Densidad Local)",
+          "samples_evaluated": 2500,
+          "execution_time_ms": 125.46,
+          "normal_count": 2450,
+          "anomaly_count": 50,
+          "anomaly_rate": 0.02,
+          "score_min": -3.4721,
+          "score_median": -1.1025,
+          "score_max": -0.9319,
+          "supervised_metrics_available": false,
+          "supervised_note": "Compara la densidad local de cada punto con la de sus vecinos más cercanos."
+        },
+        {
+          "model_key": "RandomForest",
+          "model_name": "Random Forest Classifier",
+          "family": "Supervisado (Bagging de Árboles)",
+          "samples_evaluated": 2500,
+          "execution_time_ms": 0.0,
+          "normal_count": null,
+          "anomaly_count": null,
+          "anomaly_rate": null,
+          "supervised_metrics_available": false,
+          "supervised_note": "No se calculan Precision, Recall, F1-score ni Accuracy para esta fuente porque no dispone de etiquetas supervisadas de referencia (clases positiva y negativa validadas)."
+        },
+        {
+          "model_key": "XGBoost_HistGB",
+          "model_name": "Gradient Boosting (XGBoost / HistGB)",
+          "family": "Supervisado (Boosting de Gradiente)",
+          "samples_evaluated": 2500,
+          "execution_time_ms": 0.0,
+          "normal_count": null,
+          "anomaly_count": null,
+          "anomaly_rate": null,
+          "supervised_metrics_available": false,
+          "supervised_note": "No se calculan Precision, Recall, F1-score ni Accuracy para esta fuente porque no dispone de etiquetas supervisadas de referencia (clases positiva y negativa validadas)."
+        }
+      ]
+    },
+    "kaggle_gas_sensor_array": {
+      "source_type": "kaggle_gas_sensor_array",
+      "evaluated_at": "2026-11-21T00:05:18.489085+00:00",
+      "rows_evaluated": 2500,
+      "features_used": [
+        "ch_1",
+        "ch_2",
+        "ch_3",
+        "ch_4",
+        "ch_5",
+        "ch_6",
+        "ch_7",
+        "ch_8",
+        "ch_9",
+        "ch_10",
+        "ch_11",
+        "ch_12",
+        "ch_13",
+        "ch_14",
+        "ch_15",
+        "ch_16"
+      ],
+      "has_reference_labels": true,
+      "reference_label_description": "Etiqueta experimental de laboratorio: pulso de alta concentración de gas (CO >= 350 ppm, CH4 >= 180 ppm o Etileno >= 14 ppm) evaluando los 16 canales ch_1..ch_16",
+      "models": [
+        {
+          "model_key": "IsolationForest",
+          "model_name": "Isolation Forest (Principal)",
+          "family": "No Supervisado (Aislamiento)",
+          "samples_evaluated": 2500,
+          "execution_time_ms": 334.24,
+          "normal_count": 2450,
+          "anomaly_count": 50,
+          "anomaly_rate": 0.02,
+          "score_min": -0.0996,
+          "score_median": 0.1363,
+          "score_max": 0.2014,
+          "supervised_metrics_available": false,
+          "supervised_note": "Modelo no supervisado; detecta valores extremos sin requerir etiquetas previas."
+        },
+        {
+          "model_key": "LocalOutlierFactor",
+          "model_name": "Local Outlier Factor (LOF)",
+          "family": "No Supervisado (Densidad Local)",
+          "samples_evaluated": 2500,
+          "execution_time_ms": 2518.75,
+          "normal_count": 2450,
+          "anomaly_count": 50,
+          "anomaly_rate": 0.02,
+          "score_min": -1136.4935,
+          "score_median": -1.0446,
+          "score_max": -0.9243,
+          "supervised_metrics_available": false,
+          "supervised_note": "Compara la densidad local de cada punto con la de sus vecinos más cercanos."
+        },
+        {
+          "model_key": "RandomForest",
+          "model_name": "Random Forest Classifier",
+          "family": "Supervisado (Bagging de Árboles)",
+          "samples_evaluated": 625,
+          "train_samples": 1875,
+          "execution_time_ms": 875.82,
+          "normal_count": 561,
+          "anomaly_count": 64,
+          "anomaly_rate": 0.1024,
+          "mean_predicted_probability": 0.1367,
+          "supervised_metrics_available": true,
+          "reference_label_source": "Etiqueta experimental de laboratorio: pulso de alta concentración de gas (CO >= 350 ppm, CH4 >= 180 ppm o Etileno >= 14 ppm) evaluando los 16 canales ch_1..ch_16",
+          "top_features": [
+            {
+              "feature": "ch_8",
+              "importance": 0.1113
+            },
+            {
+              "feature": "ch_7",
+              "importance": 0.0986
+            },
+            {
+              "feature": "ch_13",
+              "importance": 0.0867
+            },
+            {
+              "feature": "ch_6",
+              "importance": 0.0802
+            },
+            {
+              "feature": "ch_16",
+              "importance": 0.0719
+            }
+          ],
+          "precision": 0.8125,
+          "recall": 0.6341,
+          "f1_score": 0.7123,
+          "accuracy": 0.9328,
+          "confusion_matrix": {
+            "tn": 531,
+            "fp": 12,
+            "fn": 30,
+            "tp": 52
+          }
+        },
+        {
+          "model_key": "XGBoost_HistGB",
+          "model_name": "Gradient Boosting (XGBoost / HistGB)",
+          "family": "Supervisado (Boosting de Gradiente)",
+          "samples_evaluated": 625,
+          "train_samples": 1875,
+          "execution_time_ms": 417.38,
+          "normal_count": 548,
+          "anomaly_count": 77,
+          "anomaly_rate": 0.1232,
+          "mean_predicted_probability": 0.1317,
+          "supervised_metrics_available": true,
+          "reference_label_source": "Etiqueta experimental de laboratorio: pulso de alta concentración de gas (CO >= 350 ppm, CH4 >= 180 ppm o Etileno >= 14 ppm) evaluando los 16 canales ch_1..ch_16",
+          "precision": 0.8312,
+          "recall": 0.7805,
+          "f1_score": 0.805,
+          "accuracy": 0.9504,
+          "confusion_matrix": {
+            "tn": 530,
+            "fp": 13,
+            "fn": 18,
+            "tp": 64
+          }
+        }
+      ]
+    },
+    "kaggle_worker_vitals": {
+      "source_type": "kaggle_worker_vitals",
+      "evaluated_at": "2026-11-21T00:05:19.858276+00:00",
+      "rows_evaluated": 2500,
+      "features_used": [
+        "heart_rate_bpm",
+        "spo2_pct",
+        "systolic_bp_mmhg",
+        "diastolic_bp_mmhg",
+        "pulse_pressure_mmhg",
+        "body_temp_c",
+        "data_accuracy_pct"
+      ],
+      "has_reference_labels": true,
+      "reference_label_description": "Etiquetas clínicas de referencia del dataset (Heart Rate / SpO2 / BP / Temp Alert = ABNORMAL)",
+      "models": [
+        {
+          "model_key": "IsolationForest",
+          "model_name": "Isolation Forest (Principal)",
+          "family": "No Supervisado (Aislamiento)",
+          "samples_evaluated": 2500,
+          "execution_time_ms": 447.89,
+          "normal_count": 2450,
+          "anomaly_count": 50,
+          "anomaly_rate": 0.02,
+          "score_min": -0.0651,
+          "score_median": 0.0985,
+          "score_max": 0.1701,
+          "supervised_metrics_available": false,
+          "supervised_note": "Modelo no supervisado; detecta valores extremos sin requerir etiquetas previas."
+        },
+        {
+          "model_key": "LocalOutlierFactor",
+          "model_name": "Local Outlier Factor (LOF)",
+          "family": "No Supervisado (Densidad Local)",
+          "samples_evaluated": 2500,
+          "execution_time_ms": 69.41,
+          "normal_count": 2450,
+          "anomaly_count": 50,
+          "anomaly_rate": 0.02,
+          "score_min": -1.705,
+          "score_median": -1.0209,
+          "score_max": -0.9482,
+          "supervised_metrics_available": false,
+          "supervised_note": "Compara la densidad local de cada punto con la de sus vecinos más cercanos."
+        },
+        {
+          "model_key": "RandomForest",
+          "model_name": "Random Forest Classifier",
+          "family": "Supervisado (Bagging de Árboles)",
+          "samples_evaluated": 625,
+          "train_samples": 1875,
+          "execution_time_ms": 318.86,
+          "normal_count": 125,
+          "anomaly_count": 500,
+          "anomaly_rate": 0.8,
+          "mean_predicted_probability": 0.7903,
+          "supervised_metrics_available": true,
+          "reference_label_source": "Etiquetas clínicas de referencia del dataset (Heart Rate / SpO2 / BP / Temp Alert = ABNORMAL)",
+          "top_features": [
+            {
+              "feature": "systolic_bp_mmhg",
+              "importance": 0.2594
+            },
+            {
+              "feature": "heart_rate_bpm",
+              "importance": 0.2281
+            },
+            {
+              "feature": "diastolic_bp_mmhg",
+              "importance": 0.1687
+            },
+            {
+              "feature": "spo2_pct",
+              "importance": 0.1389
+            },
+            {
+              "feature": "body_temp_c",
+              "importance": 0.1143
+            }
+          ],
+          "precision": 0.984,
+          "recall": 1.0,
+          "f1_score": 0.9919,
+          "accuracy": 0.9872,
+          "confusion_matrix": {
+            "tn": 125,
+            "fp": 8,
+            "fn": 0,
+            "tp": 492
+          }
+        },
+        {
+          "model_key": "XGBoost_HistGB",
+          "model_name": "Gradient Boosting (XGBoost / HistGB)",
+          "family": "Supervisado (Boosting de Gradiente)",
+          "samples_evaluated": 625,
+          "train_samples": 1875,
+          "execution_time_ms": 405.54,
+          "normal_count": 133,
+          "anomaly_count": 492,
+          "anomaly_rate": 0.7872,
+          "mean_predicted_probability": 0.7872,
+          "supervised_metrics_available": true,
+          "reference_label_source": "Etiquetas clínicas de referencia del dataset (Heart Rate / SpO2 / BP / Temp Alert = ABNORMAL)",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "accuracy": 1.0,
+          "confusion_matrix": {
+            "tn": 133,
+            "fp": 0,
+            "fn": 0,
+            "tp": 492
+          }
+        }
+      ]
+    }
+  }
+}

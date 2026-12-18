@@ -1,0 +1,527 @@
+{
+  "dataset": "uciml/gas-sensor-array-under-dynamic-gas-mixtures",
+  "units": {
+    "time_seconds": "seconds (100 Hz sampling)",
+    "co_conc_ppm": "ppm (CO concentration)",
+    "methane_conc_ppm": "ppm (Methane concentration)",
+    "ethylene_conc_ppm": "ppm (Ethylene concentration)",
+    "ch_1_to_ch_16": "16 MOX sensor array channel readings (raw conductance/voltage response)"
+  },
+  "files": {
+    "ethylene_CO": {
+      "file": "ethylene_CO.txt",
+      "size_mb": 613.16,
+      "total_rows": 4208261,
+      "sampled_rows": 6000,
+      "sampling_step": 701,
+      "columns": [
+        "time_seconds",
+        "co_conc_ppm",
+        "ethylene_conc_ppm",
+        "ch_1",
+        "ch_2",
+        "ch_3",
+        "ch_4",
+        "ch_5",
+        "ch_6",
+        "ch_7",
+        "ch_8",
+        "ch_9",
+        "ch_10",
+        "ch_11",
+        "ch_12",
+        "ch_13",
+        "ch_14",
+        "ch_15",
+        "ch_16"
+      ],
+      "column_stats": {
+        "time_seconds": {
+          "nulls": 0,
+          "min": 0.0,
+          "max": 42087.55,
+          "mean": 21044.590636,
+          "std": 12149.979855
+        },
+        "co_conc_ppm": {
+          "nulls": 0,
+          "min": 0.0,
+          "max": 533.33,
+          "mean": 127.620212,
+          "std": 160.77723
+        },
+        "ethylene_conc_ppm": {
+          "nulls": 0,
+          "min": 0.0,
+          "max": 20.0,
+          "mean": 5.320436,
+          "std": 5.624127
+        },
+        "ch_1": {
+          "nulls": 0,
+          "min": -52.62,
+          "max": 3553.64,
+          "mean": 2065.616641,
+          "std": 790.260783
+        },
+        "ch_2": {
+          "nulls": 0,
+          "min": -36.49,
+          "max": 28116.51,
+          "mean": 506.218365,
+          "std": 1530.128085
+        },
+        "ch_3": {
+          "nulls": 0,
+          "min": -45.04,
+          "max": 8641.34,
+          "mean": 4372.538655,
+          "std": 1608.017761
+        },
+        "ch_4": {
+          "nulls": 0,
+          "min": -8.94,
+          "max": 9221.02,
+          "mean": 4799.249607,
+          "std": 1733.016734
+        },
+        "ch_5": {
+          "nulls": 0,
+          "min": -12.19,
+          "max": 2904.04,
+          "mean": 1894.957168,
+          "std": 439.537211
+        },
+        "ch_6": {
+          "nulls": 0,
+          "min": -42.14,
+          "max": 3502.11,
+          "mean": 2214.692483,
+          "std": 435.398669
+        },
+        "ch_7": {
+          "nulls": 0,
+          "min": -23.22,
+          "max": 9883.5,
+          "mean": 5086.63948,
+          "std": 1966.451061
+        },
+        "ch_8": {
+          "nulls": 0,
+          "min": -13.82,
+          "max": 10521.04,
+          "mean": 5385.428208,
+          "std": 2072.382667
+        },
+        "ch_9": {
+          "nulls": 0,
+          "min": 159.74,
+          "max": 55139.95,
+          "mean": 1186.241463,
+          "std": 453.171831
+        },
+        "ch_10": {
+          "nulls": 0,
+          "min": 215.31,
+          "max": 50669.5,
+          "mean": 1219.252279,
+          "std": 430.876414
+        },
+        "ch_11": {
+          "nulls": 0,
+          "min": 862.22,
+          "max": 9626.26,
+          "mean": 4871.07894,
+          "std": 1707.681116
+        },
+        "ch_12": {
+          "nulls": 0,
+          "min": 865.49,
+          "max": 9762.62,
+          "mean": 3926.249983,
+          "std": 1364.496089
+        },
+        "ch_13": {
+          "nulls": 0,
+          "min": 609.57,
+          "max": 24544.02,
+          "mean": 928.1877,
+          "std": 167.756108
+        },
+        "ch_14": {
+          "nulls": 0,
+          "min": 673.89,
+          "max": 21420.68,
+          "mean": 1035.771993,
+          "std": 174.108505
+        },
+        "ch_15": {
+          "nulls": 0,
+          "min": 546.73,
+          "max": 10665.3,
+          "mean": 5289.323241,
+          "std": 1984.056284
+        },
+        "ch_16": {
+          "nulls": 0,
+          "min": 488.58,
+          "max": 7874.49,
+          "mean": 4309.685199,
+          "std": 1584.037852
+        }
+      }
+    },
+    "ethylene_methane": {
+      "file": "ethylene_methane.txt",
+      "size_mb": 608.74,
+      "total_rows": 4178504,
+      "sampled_rows": 6000,
+      "sampling_step": 696,
+      "columns": [
+        "time_seconds",
+        "methane_conc_ppm",
+        "ethylene_conc_ppm",
+        "ch_1",
+        "ch_2",
+        "ch_3",
+        "ch_4",
+        "ch_5",
+        "ch_6",
+        "ch_7",
+        "ch_8",
+        "ch_9",
+        "ch_10",
+        "ch_11",
+        "ch_12",
+        "ch_13",
+        "ch_14",
+        "ch_15",
+        "ch_16"
+      ],
+      "column_stats": {
+        "time_seconds": {
+          "nulls": 0,
+          "min": 0.0,
+          "max": 41790.19,
+          "mean": 20895.656328,
+          "std": 12064.037937
+        },
+        "methane_conc_ppm": {
+          "nulls": 0,
+          "min": 0.0,
+          "max": 296.67,
+          "mean": 58.085029,
+          "std": 76.639402
+        },
+        "ethylene_conc_ppm": {
+          "nulls": 0,
+          "min": 0.0,
+          "max": 20.0,
+          "mean": 4.369478,
+          "std": 5.521296
+        },
+        "ch_1": {
+          "nulls": 0,
+          "min": -56.48,
+          "max": 3402.56,
+          "mean": 2520.156611,
+          "std": 253.204424
+        },
+        "ch_2": {
+          "nulls": 0,
+          "min": 1568.88,
+          "max": 9825.75,
+          "mean": 1711.449153,
+          "std": 118.476232
+        },
+        "ch_3": {
+          "nulls": 0,
+          "min": -47.78,
+          "max": 5567.44,
+          "mean": 2756.596021,
+          "std": 1150.494599
+        },
+        "ch_4": {
+          "nulls": 0,
+          "min": -6.83,
+          "max": 6127.68,
+          "mean": 3035.847899,
+          "std": 1252.085089
+        },
+        "ch_5": {
+          "nulls": 0,
+          "min": -12.68,
+          "max": 4420.84,
+          "mean": 1863.258476,
+          "std": 1104.964685
+        },
+        "ch_6": {
+          "nulls": 0,
+          "min": -41.98,
+          "max": 5707.53,
+          "mean": 2386.329001,
+          "std": 1425.091943
+        },
+        "ch_7": {
+          "nulls": 0,
+          "min": -15.28,
+          "max": 5304.14,
+          "mean": 2689.913506,
+          "std": 1102.780199
+        },
+        "ch_8": {
+          "nulls": 0,
+          "min": -11.87,
+          "max": 5820.37,
+          "mean": 2978.961818,
+          "std": 1229.723622
+        },
+        "ch_9": {
+          "nulls": 0,
+          "min": 2976.53,
+          "max": 4436.43,
+          "mean": 3541.804377,
+          "std": 260.705724
+        },
+        "ch_10": {
+          "nulls": 0,
+          "min": 2367.65,
+          "max": 3519.34,
+          "mean": 2823.842425,
+          "std": 200.292488
+        },
+        "ch_11": {
+          "nulls": 0,
+          "min": 689.87,
+          "max": 4849.91,
+          "mean": 2301.598012,
+          "std": 987.531389
+        },
+        "ch_12": {
+          "nulls": 0,
+          "min": 581.79,
+          "max": 4062.07,
+          "mean": 2024.605784,
+          "std": 824.630804
+        },
+        "ch_13": {
+          "nulls": 0,
+          "min": 443.3,
+          "max": 4540.98,
+          "mean": 1687.490358,
+          "std": 986.559634
+        },
+        "ch_14": {
+          "nulls": 0,
+          "min": 423.98,
+          "max": 5108.82,
+          "mean": 1806.278548,
+          "std": 1102.382038
+        },
+        "ch_15": {
+          "nulls": 0,
+          "min": 771.39,
+          "max": 4699.97,
+          "mean": 2309.4013,
+          "std": 965.252107
+        },
+        "ch_16": {
+          "nulls": 0,
+          "min": 589.09,
+          "max": 3764.37,
+          "mean": 1862.996078,
+          "std": 765.804203
+        }
+      }
+    }
+  },
+  "curated_sample": {
+    "path": "C:\\laragon\\www\\MinaPorcoIntegrador\\machine_learning\\datasets\\gas_sensor_dynamic_sample.csv",
+    "rows": 12000,
+    "columns": [
+      "time_seconds",
+      "mixture_type",
+      "co_conc_ppm",
+      "methane_conc_ppm",
+      "ethylene_conc_ppm",
+      "ch_1",
+      "ch_2",
+      "ch_3",
+      "ch_4",
+      "ch_5",
+      "ch_6",
+      "ch_7",
+      "ch_8",
+      "ch_9",
+      "ch_10",
+      "ch_11",
+      "ch_12",
+      "ch_13",
+      "ch_14",
+      "ch_15",
+      "ch_16"
+    ],
+    "duplicates_in_sample": 0,
+    "mixture_counts": {
+      "ethylene_CO": 6000,
+      "ethylene_methane": 6000
+    },
+    "iqr_outliers_in_sample": {
+      "co_conc_ppm": 2508,
+      "methane_conc_ppm": 2656,
+      "ethylene_conc_ppm": 0,
+      "ch_1": 2,
+      "ch_2": 249,
+      "ch_3": 58,
+      "ch_4": 40,
+      "ch_5": 5,
+      "ch_6": 300,
+      "ch_7": 10,
+      "ch_8": 47,
+      "ch_9": 1,
+      "ch_10": 1,
+      "ch_11": 1,
+      "ch_12": 1,
+      "ch_13": 2598,
+      "ch_14": 2655,
+      "ch_15": 26,
+      "ch_16": 0
+    },
+    "quantiles_in_sample": {
+      "co_conc_ppm": {
+        "p01": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "p99": 533.33
+      },
+      "methane_conc_ppm": {
+        "p01": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "p99": 280.0
+      },
+      "ethylene_conc_ppm": {
+        "p01": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 10.0,
+        "p99": 18.33
+      },
+      "ch_1": {
+        "p01": 1066.078,
+        "q1": 1788.1225,
+        "median": 2391.84,
+        "q3": 2735.53,
+        "p99": 3380.6688
+      },
+      "ch_2": {
+        "p01": -13.8216,
+        "q1": 39.22,
+        "median": 1609.54,
+        "q3": 1721.84,
+        "p99": 5554.2529
+      },
+      "ch_3": {
+        "p01": 904.4362,
+        "q1": 2307.94,
+        "median": 3602.55,
+        "q3": 4566.925,
+        "p99": 7628.4111
+      },
+      "ch_4": {
+        "p01": 1016.478,
+        "q1": 2538.135,
+        "median": 3983.34,
+        "q3": 5017.3225,
+        "p99": 8179.1354
+      },
+      "ch_5": {
+        "p01": 525.7664,
+        "q1": 1186.16,
+        "median": 1940.3,
+        "q3": 2414.38,
+        "p99": 4039.26
+      },
+      "ch_6": {
+        "p01": 784.81,
+        "q1": 1485.62,
+        "median": 2246.97,
+        "q3": 2825.9875,
+        "p99": 5292.4024
+      },
+      "ch_7": {
+        "p01": 971.2281,
+        "q1": 2353.9075,
+        "median": 3570.55,
+        "q3": 5232.05,
+        "p99": 8866.9148
+      },
+      "ch_8": {
+        "p01": 1042.6081,
+        "q1": 2621.46,
+        "median": 3987.64,
+        "q3": 5547.64,
+        "p99": 9406.2759
+      },
+      "ch_9": {
+        "p01": 243.7565,
+        "q1": 1141.08,
+        "median": 3001.25,
+        "q3": 3481.96,
+        "p99": 4166.4896
+      },
+      "ch_10": {
+        "p01": 303.71,
+        "q1": 1176.14,
+        "median": 2399.475,
+        "q3": 2783.2875,
+        "p99": 3312.5416
+      },
+      "ch_11": {
+        "p01": 863.9462,
+        "q1": 2055.75,
+        "median": 3184.41,
+        "q3": 5015.49,
+        "p99": 8293.4326
+      },
+      "ch_12": {
+        "p01": 725.6981,
+        "q1": 1850.1925,
+        "median": 2708.39,
+        "q3": 4123.57,
+        "p99": 6504.3231
+      },
+      "ch_13": {
+        "p01": 493.2346,
+        "q1": 797.7,
+        "median": 981.43,
+        "q3": 1320.1825,
+        "p99": 3642.7382
+      },
+      "ch_14": {
+        "p01": 476.06,
+        "q1": 874.6725,
+        "median": 1096.46,
+        "q3": 1376.9325,
+        "p99": 4020.056
+      },
+      "ch_15": {
+        "p01": 937.83,
+        "q1": 2069.1825,
+        "median": 3233.39,
+        "q3": 5322.935,
+        "p99": 9542.834
+      },
+      "ch_16": {
+        "p01": 724.95,
+        "q1": 1722.005,
+        "median": 2531.23,
+        "q3": 4542.2675,
+        "p99": 7188.4585
+      }
+    }
+  },
+  "target_or_leakage_notes": "Los sensores ch_1..ch_16 miden respuesta instrumental ante mezclas dinámicas; co_conc_ppm, methane_conc_ppm y ethylene_conc_ppm son concentraciones de referencia de laboratorio. Para Isolation Forest experimental se usan los 16 canales ch_1..ch_16 más concentraciones de mezcla manteniendo estricta separación respecto a lecturas ESP32 MQ-7/MQ-135 de Mina Porco."
+}
